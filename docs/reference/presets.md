@@ -1,8 +1,8 @@
 # Presets
 
-This document lists the three presets of release 0.5.0: Light, Standard and Top-tier. It gives the model and effort that each preset selects for each role and AI assistant, the top models switch, the parallel limits and the design principles. It is for everyone who chooses a preset or wants to know why a preset has its values.
+This document lists the three presets of this release: Light, Standard and Top-tier. It gives the model and effort that each preset selects for each role and AI assistant, the top models switch, the parallel limits and the design principles. It is for everyone who chooses a preset or wants to know why a preset has its values.
 
-A preset is a named set of preferences that the release supplies. The data is in `policies/fast.json` (Light), `policies/balanced.json` (Standard) and `policies/quality.json` (Top-tier). The CLI uses the ids `fast`, `balanced` and `quality`. The page and this document use the labels. For the roles, see [Roles](roles.md). For model IDs, efforts and access requirements, see [Model catalog](model-catalog.md). The detailed evidence is in the [model review of 2026-11-01](../research/2026-11-01-model-review.md).
+A preset is a named set of preferences that the release supplies. The data is in `policies/fast.json` (Light), `policies/balanced.json` (Standard) and `policies/quality.json` (Top-tier). The CLI uses the ids `fast`, `balanced` and `quality`. The page and this document use the labels. For the roles, see [Roles](roles.md). For model IDs, efforts and access requirements, see [Model catalog](model-catalog.md). The detailed evidence is in the [model review of 2026-12-21](../research/2026-12-21-model-review.md).
 
 ## Summary
 
@@ -16,25 +16,25 @@ Standard is the default preset. `setup --release` without `--preset` applies it.
 
 ## Design principles
 
-The presets were reviewed on 2026-11-01. They are starting recommendations, not a quality ranking.
+The presets were reviewed on 2026-12-21. They are starting recommendations, not a quality ranking.
 
 - Subagent usage counts against the same plan limits as the main session. Each parallel session adds to that usage. The presets therefore differ in how much of the plan the subagents can use.
-- No comparative task benchmark was run for the presets. Configuration tests check settings, not model quality.
+- APK ran no task benchmark for the presets. The reasons use vendor guidance and published measurements. Configuration tests check settings, not model quality.
 - Vendors' effort labels and subscription usage are not directly comparable. One role can therefore get different effort levels in different assistants.
-- Presets pin at most `high`. The only exception is the Claude top choice at `xhigh`. Higher effort gives quickly diminishing returns. Higher levels stay available in Custom.
+- Presets pin at most `high`. The exceptions are two choices of the top models switch: Claude at `xhigh` and Kimi at `max`. Higher levels stay available in Custom.
 - No preset bans a model. A model that a preset does not select stays available in Custom. Personal avoid lists stay available in preferences and CLI input.
-- Each table cell is `model · effort`. A cell without an effort means that the preset writes no effort, so the native default applies. Gemini cells have no effort because Antigravity has no per-role effort setting. Grok cells keep the native default of each model. See [Roles](roles.md#how-effort-applies).
+- Each table cell is `model · effort`. A cell without an effort means that the preset writes no effort, so the native default applies. Gemini cells have no effort because Antigravity has no per-role effort setting. Grok cells without an effort run at the native default, `high` for Grok 4.7. See [Roles](roles.md#how-effort-applies).
 
 ### Light
 
 | Role | ChatGPT | Claude | Kimi | Gemini | Grok |
 |---|---|---|---|---|---|
-| Coder | Luna · high | Haiku 5.5 · medium | K2.8 Preview · low | Flash | Grok Build 0.1 |
-| Reviewer | Luna · high | Haiku 5.5 · high | K2.8 Preview · low | Flash | Grok Build 0.1 |
-| Code explorer | Luna · low | Haiku 5.5 · low | K2.8 Preview · low | Flash Lite | Grok Build 0.1 |
-| Test writer | Luna · high | Haiku 5.5 · high | K2.8 Preview · low | Flash | Grok Build 0.1 |
-| Docs writer | Luna · low | Haiku 5.5 · low | K2.8 Preview · low | Flash Lite | Grok Build 0.1 |
-| Task runner | Luna · low | Haiku 5.5 · low | K2.8 Preview · low | Flash Lite | Grok Build 0.1 |
+| Coder | Luna · high | Haiku 5.5 · medium | K2.8 Preview · low | Flash | Grok 4.7 · medium |
+| Reviewer | Luna · high | Haiku 5.5 · high | K2.8 Preview · low | Flash | Grok 4.7 · medium |
+| Code explorer | Luna · low | Haiku 5.5 · low | K2.8 Preview · low | Flash Lite | Grok 4.7 · low |
+| Test writer | Luna · high | Haiku 5.5 · high | K2.8 Preview · low | Flash | Grok 4.7 · medium |
+| Docs writer | Luna · low | Haiku 5.5 · low | K2.8 Preview · low | Flash Lite | Grok 4.7 · low |
+| Task runner | Luna · low | Haiku 5.5 · low | K2.8 Preview · low | Flash Lite | Grok 4.7 · low |
 
 Light uses light models for every role, so plan limits last longest. It suits entry plans and many parallel sessions.
 
@@ -42,64 +42,67 @@ Light uses light models for every role, so plan limits last longest. It suits en
 - Claude gives reviews and test creation more reasoning than the Coder. Checking edge cases is different from executing known steps.
 - Kimi roles share one alias, and an alias has one effort. Light keeps that effort at low to save quota.
 - Gemini uses Flash for code, review and tests, and Flash Lite for lighter work.
-- Grok uses Grok Build 0.1, the fast coding model, for every role.
+- Grok uses Grok 4.7 at a lower effort. xAI ended Grok Build 0.1 on 2026-11-19 and lists no cheaper coding model. The levels medium and low are a judgment: no measurement of Grok 4.7 at these levels was found.
 
 ### Standard
 
 | Role | ChatGPT | Claude | Kimi | Gemini | Grok |
 |---|---|---|---|---|---|
-| Coder | Sol · medium | Sonnet 5.5 · high | K3 256K · high | Pro | Grok 4.7 |
-| Reviewer | Sol · high | Sonnet 5.5 · high | K3 256K · high | Pro | Grok 4.7 |
-| Code explorer | Luna · high | Haiku 5.5 · medium | K2.8 Preview · low | Flash | Grok Build 0.1 |
-| Test writer | Sol · high | Sonnet 5.5 · high | K3 256K · high | Pro | Grok 4.7 |
-| Docs writer | Terra · medium | Sonnet 5.5 · medium | K3 256K · high | Flash | Grok 4.7 |
-| Task runner | Luna · low | Haiku 5.5 · low | K2.8 Preview · low | Flash Lite | Grok Build 0.1 |
+| Coder | GPT-6.2 Sol · medium | Sonnet 5.6 · medium | K3.1 Pro · high | Pro | Grok 4.7 |
+| Reviewer | GPT-6.2 Sol · high | Sonnet 5.6 · high | K3.1 Pro · high | Pro | Grok 4.7 |
+| Code explorer | Luna · high | Haiku 5.5 · medium | K2.8 Preview · low | Flash | Grok 4.7 · low |
+| Test writer | GPT-6.2 Sol · high | Sonnet 5.6 · high | K3.1 Pro · high | Pro | Grok 4.7 |
+| Docs writer | GPT-6.1 Terra · medium | Sonnet 5.6 · medium | K3.1 Pro · high | Flash | Grok 4.7 |
+| Task runner | Luna · low | Haiku 5.5 · low | K2.8 Preview · low | Flash Lite | Grok 4.7 · low |
 
 Standard uses stronger models for implementation, review, test creation and documentation. It uses light models for fact gathering and mechanical work.
 
-- ChatGPT runs GPT-6.1 Sol for code, review and tests. Luna runs at high for exploration. GPT-6.1 Terra runs at medium for docs: OpenAI positions Terra for clear writing, at half of Sol's usage.
-- Claude runs Sonnet 5.5 at high for code, review and tests. Anthropic's own per-effort results put Sonnet 5.5 at medium far behind high on agentic coding: 28.8% against 43.0% on Terminal-Bench 4.0. Opus 5.5 at medium scores higher than Sonnet 5.5 at high, but it costs 1.5 to 2.3 times more per task and more per solved task on every measurement. That is a Top-tier trade, not a balance. See [the decision of 2026-11-02](../research/2026-11-01-model-review.md#what-this-means-for-the-standard-claude-coder).
-- The Claude Coder effort is also the effort of Claude subagents that have no named role (capped at high). In Standard these subagents therefore also run at high, and they use more of the plan than at medium. See [Roles](roles.md#default-subagent-per-assistant).
+- ChatGPT runs GPT-6.2 Sol for code, review and tests. OpenAI recommends it for everyday agents, at the same Codex credits per token as GPT-6.1 Sol. Luna runs at high for exploration. GPT-6.1 Terra runs at medium for docs: OpenAI positions Terra for clear writing, at half of Sol's usage.
+- The Claude Coder runs Sonnet 5.6 at medium. In the Artificial Analysis Coding Agent Index, medium scores 50.2 at $0.66 per task and high 53.6 at $1.00. Sonnet 5.5 needed high, because it scored only 29.5 at medium. Review and tests keep high, the level for work where verification matters.
+- The Claude Coder effort is also the effort of Claude subagents that have no named role (capped at high). In Standard these subagents therefore run at medium. See [Roles](roles.md#default-subagent-per-assistant).
 - Claude's Haiku 5.5 explorer uses medium, its native default.
-- Kimi uses K3 256K for code, review, tests and docs. Its quota footprint is smaller than that of the full-context K3. Larger-context choices stay editable.
+- Kimi uses K3.1 Pro for code, review, tests and docs, because Kimi is retiring K3 and K3 256K. K3.1 Pro needs thinking mode.
 - Gemini uses Flash for exploration and docs.
-- Grok adds Grok 4.7 for code, review, tests and docs.
-- No Standard role uses GPT-6 Astra, Fable or K3.1 Pro.
+- Grok uses Grok 4.7 for every role, at low for exploration and mechanical work.
+- No Standard role uses Astra, Opus or Fable.
 
 ### Top-tier
 
 | Role | ChatGPT | Claude | Kimi | Gemini | Grok |
 |---|---|---|---|---|---|
-| Coder | Sol · high | Opus 5.5 · high | K3 · high | Pro | Grok 4.7 |
-| Reviewer | Sol · high | Opus 5.5 · high | K3 · high | Pro | Grok 4.7 |
-| Code explorer | Sol · medium | Opus 5.5 · medium | K3 · high | Pro | Grok 4.7 |
-| Test writer | Sol · high | Opus 5.5 · high | K3 · high | Pro | Grok 4.7 |
-| Docs writer | Sol · medium | Opus 5.5 · medium | K3 · high | Pro | Grok 4.7 |
-| Task runner | Sol · medium | Sonnet 5.5 · medium | K2.8 Preview · high | Flash | Grok Build 0.1 |
+| Coder | GPT-6.3 Astra · medium | Opus 5.6 · high | K3.1 Pro · high | Pro | Grok 4.7 |
+| Reviewer | GPT-6.2 Sol · high | Opus 5.6 · high | K3.1 Pro · high | Pro | Grok 4.7 |
+| Code explorer | GPT-6.2 Sol · medium | Opus 5.6 · medium | K3.1 Pro · high | Pro | Grok 4.7 |
+| Test writer | GPT-6.3 Astra · medium | Opus 5.6 · high | K3.1 Pro · high | Pro | Grok 4.7 |
+| Docs writer | GPT-6.2 Sol · medium | Opus 5.6 · medium | K3.1 Pro · high | Pro | Grok 4.7 |
+| Task runner | GPT-6.2 Sol · medium | Sonnet 5.6 · low | K2.8 Preview · high | Flash | Grok 4.7 · low |
 
-Top-tier uses GPT-6.1 Sol, Opus 5.5 and K3 at high effort for implementation, review and tests. It uses limits fastest. It suits top plans with few parallel sessions.
+Top-tier uses the strongest models for implementation, review and tests. It uses limits fastest. It suits top plans with few parallel sessions.
 
-- Exploration and documentation use the same high-end model. In ChatGPT and Claude they run at medium. Read-only discovery and writing do not need the edge-case checking that high is for.
-- In Claude, Kimi, Gemini and Grok, only the Task runner uses a lighter model. ChatGPT uses Sol for every role. Its Task runner runs at medium, the same as exploration and documentation.
+- ChatGPT runs GPT-6.3 Astra at medium for code and tests: 50.0 at $1.05 per task in the Coding Agent Index, against 47.5 at $0.76 for GPT-6.2 Sol at high. The Reviewer stays on Sol at high, which found 75.5% of the issues in the CodeRabbit review benchmark, against 74.6% for Astra at xhigh. Codex subagents without a named role copy the Coder, so they also run Astra at medium.
+- Exploration and documentation run at medium in ChatGPT and Claude. Read-only discovery and writing do not need the edge-case checking that high is for.
+- In Claude, Kimi and Gemini, only the Task runner uses a lighter model. Sonnet 5.6 at low scores 48.5 at $0.51 per task.
 - Kimi keeps one effort per shared alias. K2.8 Preview has no medium level, so the Kimi Task runner uses high.
+- Kimi's Standard and Top-tier differ only in exploration and the Task runner.
 - Gemini has one top tier, Pro. Gemini's Standard and Top-tier differ only in exploration, docs and the Task runner.
-- Grok also uses Grok 4.7 for exploration. The Grok Task runner keeps Grok Build 0.1.
+- Grok's Standard and Top-tier differ only in exploration.
 
 ## Top models switch
 
 The top models switch is an option of Top-tier on the [configurator](../guide/configurator.md). It is not a separate preset. Each assistant has its own switch. The switch is off by default, because the top choices use limits much faster. Share links keep the switch state.
 
-When the switch is on, the Coder, Reviewer and Test writer use the top choice of the assistant:
+The switch gives the top choice of the assistant to the Coder, Reviewer and Test writer. It skips a role that has its own Top-tier value:
 
-| Assistant | Top choice |
-|---|---|
-| ChatGPT | GPT-6 Astra · high |
-| Claude | Opus 5.5 · xhigh |
-| Kimi | K3.1 Pro · high |
+| Assistant | Top choice | Roles |
+|---|---|---|
+| ChatGPT | GPT-6.3 Astra · high | Coder and Test writer. The Reviewer stays on GPT-6.2 Sol · high. |
+| Claude | Opus 5.6 · xhigh | Coder, Reviewer and Test writer |
+| Kimi | K3.1 Pro · max | Every role on the K3.1 Pro alias: Coder, Reviewer, Test writer, Code explorer and Docs writer |
 
 Gemini and Grok have no top choice.
 
-For Claude, the switch raises the Opus 5.5 effort instead of selecting Fable 5.1. Anthropic's own benchmarks put Opus 5.5 ahead of Fable 5.1 on every published coding benchmark, at 2.5 times lower price. Anthropic also suggests a higher Opus effort before Fable. Fable 5.1 stays available in Custom.
+- **Claude:** Opus 5.6 at xhigh scores 59.7 at $3.11 per task in the Coding Agent Index. Fable 5.2 at xhigh scores 58.5 at $15.47. Fable 5.2 stays available in Custom.
+- **Kimi:** K3.1 Pro at max scores 48.6 at $2.94 per task, and at high 39.1 at $2.50. Kimi sets one effort for each alias, so the switch must raise all roles that share it. APK refuses preferences that give one alias two efforts.
 
 The default subagent setting of Claude caps the effort at high. The `xhigh` top choice therefore does not raise subagents that have no named role. See [Roles](roles.md#default-subagent-per-assistant).
 
@@ -115,13 +118,15 @@ These values are product defaults, not benchmark results. A limit does not start
 
 ## Reasons by vendor
 
-These are short reasons. The sources and the detailed comparisons are in the [model review of 2026-11-01](../research/2026-11-01-model-review.md).
+These are short reasons. The sources and the detailed comparisons are in the [model review of 2026-12-21](../research/2026-12-21-model-review.md).
 
-- **OpenAI (ChatGPT):** OpenAI positions Astra for demanding work, Sol for a balance of capability and usage, Terra for fast, clear writing and Luna for focused, efficient work. In Codex credits per token, Astra costs 5 times Sol, Terra costs half of Sol and Luna costs a tenth of Terra. OpenAI's subagent guide suggests Sol for demanding agents, Luna for lighter subagent work, high for Luna, and names reviewer or security-focused agents as examples for high. The reviewer example of the same guide uses Sol at medium.
-- **Anthropic (Claude):** Anthropic suggests Sonnet for most coding, Opus for complex architectural work and Haiku for simple subagent tasks. Anthropic suggests Fable only when Opus 5.5 at a higher effort still falls short. Anthropic describes high as the level for work where verification matters, such as fixing a bug in an existing codebase, and xhigh as deeper reasoning at higher token spend. For Sonnet 5.5 in agentic coding, Anthropic suggests medium for well-specified tasks and high for harder or longer ones. The Standard Coder uses high because Anthropic's per-effort benchmark data puts Sonnet 5.5 at medium 8.6 to 14.2 points below high on Terminal-Bench 4.0, FrontierCode and CursorBench. Anthropic reports that Sonnet 5.5 scored lower at max than at xhigh, because it started review subagents more often.
-- **Moonshot (Kimi):** Kimi describes K2.8 Preview as efficient thinking and K3 256K as a smaller quota footprint than K3. Moonshot recommends K3 256K for routine feature work and K3 for large-codebase analysis and multi-file refactoring. K3.1 Pro Highspeed has the same capabilities as K3.1 Pro at a quota premium, so no preset uses it.
-- **Google (Gemini):** The presets use only the native role tiers of Antigravity. The tiers do not fix the underlying model, and there is no per-role effort.
-- **xAI (Grok):** Grok Build 0.1 is xAI's fast coding model and serves light work. Grok 4.7 is the flagship and serves code, review, tests and docs. Grok 4.6 and 4.5 stay available in Custom. Release 0.5.0 added a per-role effort for Grok and reviewed the Grok presets again. Every Grok preset keeps the native default effort: `high` for Grok 4.7, and no effort setting for Grok Build 0.1. A pinned `high` would give the same level, and presets pin at most `high`. No task comparison supports another level, so Grok has no top choice in this release. The other Grok 4.7 levels stay available in Custom.
+- **OpenAI (ChatGPT):** OpenAI suggests GPT-6.3 Astra for complex investigations, GPT-6.2 Sol for everyday agents, Terra for fast, clear writing and Luna for narrow, repeatable work. In Codex credits per token, GPT-6.3 Astra costs 4 times Sol, Terra half of Sol and Luna a tenth of Terra. The message estimates for Plus are similar for GPT-6.3 Astra (18-150 per five hours) and GPT-6.2 Sol (17-180). At max effort, GPT-6.2 Sol scores lower than GPT-6.1 Sol in the Coding Agent Index (48.6 against 52.2). No GPT-6.1 Sol result at medium or high was found.
+- **Anthropic (Claude):** Anthropic suggests medium as the start for Opus 5.6 and Sonnet 5.6, and high for work where verification matters. Opus 5.6 changes little between levels: 57.6 at medium, 58.7 at high and 59.7 at xhigh. Haiku stays the choice for simple subagent work.
+- **Moonshot (Kimi):** Kimi names K3.1 Pro as the replacement for K3 and K3 256K. K3.1 Pro Highspeed has the same capabilities at about twice the quota, so no preset uses it.
+- **Google (Gemini):** The presets use only the native role tiers of Antigravity. The tiers do not fix the underlying model, and there is no per-role effort. The tiers did not change, so the Gemini cells did not change.
+- **xAI (Grok):** xAI recommends Grok 4.7 for code and everything else. Stronger roles keep its native default, `high`. Grok 4.7 at xhigh scores 41.6 at $15.35 per task in the Coding Agent Index, so Grok has no top choice. Grok 4.6 and 4.5 stay available in Custom at the same price.
+
+The scores and costs per task are from the [Artificial Analysis Coding Agent Index](https://artificialanalysis.ai/agents/coding-agents), read on 2026-12-21. The costs are API prices, not plan usage.
 
 Account access to each model varies by plan. A preset does not grant access. For plan requirements, see [Model catalog](model-catalog.md#access-requirements).
 

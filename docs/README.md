@@ -33,7 +33,8 @@ An AI agent that installs APK for you follows the [AI operator guide](../AGENT_I
 
 | Question | Document |
 |---|---|
-| What evidence supports the 0.4.0 presets? | [Model review of 2026-11-01](research/2026-11-01-model-review.md) |
+| What evidence supports the current presets? | [Model review of 2026-12-21](research/2026-12-21-model-review.md) |
+| What evidence supported the presets of 0.4.0 to 0.6.0? | [Model review of 2026-11-01](research/2026-11-01-model-review.md) |
 | How was the limit illustration in the README measured? | [Limits evidence](research/limits-evidence.md) |
 
 ## Maintain APK

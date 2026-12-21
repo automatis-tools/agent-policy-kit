@@ -1,12 +1,12 @@
 # Model catalog
 
-This document describes `models/catalog.json`, the model catalog of release 0.5.0. It explains the fields, lists the models and effort levels for each AI assistant, and records defaults, lifecycle dates and access requirements. It is for everyone who chooses a model in Custom or wants to know which values a release accepts.
+This document describes `models/catalog.json`, the model catalog of this release. It explains the fields, lists the models and effort levels for each AI assistant, and records defaults, lifecycle dates and access requirements. It is for everyone who chooses a model in Custom or wants to know which values a release accepts.
 
 ## What the catalog is
 
 The model catalog is a dated snapshot of the native subagent selectors that each AI assistant accepts. A selector is the value that a native role setting takes: a model ID, an alias or a tier. The catalog ships inside the package. One package version has one catalog, as with presets (see [Presets](presets.md)).
 
-- The snapshot date is `reviewedAt`: 2026-11-02 UTC. On that date the lifecycle of the Claude 4.5 models was checked again. See [Lifecycle](#lifecycle). The full review of 2026-11-01 checked the installed native clients and the current vendor documentation. No vendor released or retired a subagent model between the previous check on 2026-10-30 and this one.
+- The snapshot date is `reviewedAt`: 2026-12-21 UTC. The review read the installed native clients and the current vendor documentation. See the [model review of 2026-12-21](../research/2026-12-21-model-review.md).
 - The configurator page and the preferences validation use the same data. For the validation rules, see [Preferences](../guide/preferences.md).
 - APK never fetches a catalog at run time. Normal agent work never reads the catalog.
 - The catalog is not a live inventory and not a list of what one account can use. Account access and custom deployment IDs vary.
@@ -56,36 +56,42 @@ Some entries have optional fields:
 
 The `efforts` and `defaultEffort` fields describe native choices. The `apiEfforts` and `apiDefaultEffort` fields keep API facts where they differ. APK offers and validates only the native set for known IDs.
 
-An effort level that the native picker does not show is not proof that the native file rejects it. For example, Codex 0.166.0 does not show `none` in its picker. APK still does not offer `none` for known Codex models.
+An effort level that the native picker does not show is not proof that the native file rejects it. For example, Codex 0.179.0 does not show `none` in its picker. APK still does not offer `none` for known Codex models.
 
 `ultra` is a delegating execution mode in Codex. The catalog records it in `delegationModes`. APK does not offer it as an effort level.
 
 ## ChatGPT (Codex)
 
-The inventory has 9 model IDs from the catalog that is bundled with Codex CLI 0.166.0. The signed-in server catalog of 2026-11-01 shows 8, because GPT-5.5 left Codex for ChatGPT sign-in on 2026-10-14. Efforts follow the bundled catalog. Defaults follow the server catalog where it differs.
+The inventory has 12 model IDs from the catalog that is bundled with Codex CLI 0.179.0. The signed-in server catalog of 2026-12-21 shows 9: it has no GPT-5.5 and hides GPT-5.6 Sol and Terra. Efforts follow the bundled catalog. Defaults follow the server catalog where it differs.
 
 | ID | Label | Native efforts | Native default |
 |---|---|---|---|
+| `gpt-6.3-astra` | GPT-6.3 Astra | low, medium, high, xhigh, max | medium (bundled: low) |
+| `gpt-6.2-sol` | GPT-6.2 Sol | low, medium, high, xhigh, max | low |
+| `gpt-6.2-astra` | GPT-6.2 Astra | low, medium, high, xhigh, max | low |
 | `gpt-6-astra` | GPT-6 Astra | low, medium, high, xhigh, max | medium (bundled: low) |
 | `gpt-6.1-sol` | GPT-6.1 Sol | low, medium, high, xhigh, max | low |
 | `gpt-6.1-terra` | GPT-6.1 Terra | low, medium, high, xhigh, max | low |
 | `gpt-6-sol` | GPT-6 Sol | low, medium, high, xhigh, max | medium |
 | `gpt-6-luna` | GPT-6 Luna | low, medium, high, xhigh, max | medium |
-| `gpt-5.6-sol` | GPT-5.6 Sol | low, medium, high, xhigh, max | low |
-| `gpt-5.6-terra` | GPT-5.6 Terra | low, medium, high, xhigh, max | medium |
+| `gpt-5.6-sol` | GPT-5.6 Sol (retires 2026-12-23) | low, medium, high, xhigh, max | low |
+| `gpt-5.6-terra` | GPT-5.6 Terra (retires 2026-12-23) | low, medium, high, xhigh, max | medium |
 | `gpt-5.6-luna` | GPT-5.6 Luna | low, medium, high, xhigh, max | medium |
 | `gpt-5.5` | GPT-5.5 (API key only) | low, medium, high, xhigh | medium |
 
 - The ChatGPT level set for custom IDs is none, minimal, low, medium, high, xhigh and max.
-- `ultra` is a delegation mode of Astra, both Sol models, both Terra models and GPT-5.6 Sol.
+- `ultra` is a delegation mode of every listed Astra, Sol and Terra model. `persistent` is a long-running mode of GPT-6.3 Astra. APK offers neither.
 - Excluded: the hidden specialized selectors `gpt-daybreak-blue-latest` and `gpt-daybreak-red-latest`, the internal utility `codex-auto-review`, and the hidden, undocumented `gpt-reserve` from the server catalog.
 
 ## Claude (Claude Code)
 
-The inventory has 14 versioned IDs, 4 family aliases and `inherit`. The review checked Claude Code 2.1.316.
+The inventory has 17 versioned IDs, 4 family aliases and `inherit`. The review checked Claude Code 2.1.354.
 
 | ID | Label | Native efforts | Native default |
 |---|---|---|---|
+| `claude-fable-5-2` | Fable 5.2 | low, medium, high, xhigh, max | medium |
+| `claude-opus-5-6` | Opus 5.6 | low, medium, high, xhigh, max | medium |
+| `claude-sonnet-5-6` | Sonnet 5.6 | low, medium, high, xhigh, max | medium |
 | `claude-fable-5-1` | Fable 5.1 | low, medium, high, xhigh, max | high |
 | `claude-opus-5-5` | Opus 5.5 | low, medium, high, xhigh, max | medium |
 | `claude-sonnet-5-5` | Sonnet 5.5 | low, medium, high, xhigh, max | medium |
@@ -97,10 +103,10 @@ The inventory has 14 versioned IDs, 4 family aliases and `inherit`. The review c
 | `claude-opus-4-7` | Opus 4.7 | low, medium, high, xhigh, max | xhigh |
 | `claude-opus-4-6` | Opus 4.6 | low, medium, high, max | high |
 | `claude-sonnet-4-6` | Sonnet 4.6 | low, medium, high, max | high |
-| `claude-opus-4-5-20251101` | Opus 4.5 | none | not documented |
-| `claude-sonnet-4-5-20250929` | Sonnet 4.5 (retires 2026-11-30) | none | not documented |
+| `claude-opus-4-5-20251101` | Opus 4.5 (retires 2027-01-22) | none | not documented |
+| `claude-sonnet-4-5-20250929` | Sonnet 4.5 (retired) | none | not documented |
 | `claude-haiku-4-5-20251001` | Haiku 4.5 | none | not documented |
-| `fable` | Fable (alias) | low, medium, high, xhigh, max | high |
+| `fable` | Fable (alias) | low, medium, high, xhigh, max | medium |
 | `opus` | Opus (alias) | low, medium, high, xhigh, max | not documented |
 | `sonnet` | Sonnet (alias) | low, medium, high, xhigh, max | not documented |
 | `haiku` | Haiku (alias) | low, medium, high, xhigh, max | not documented |
@@ -112,25 +118,25 @@ The inventory has 14 versioned IDs, 4 family aliases and `inherit`. The review c
 
 ## Kimi (Kimi Code)
 
-The inventory has 6 upstream models through preferred native aliases. The review checked Kimi Code 2.4.1 and corroborated the aliases through provisioned metadata. Native aliases use the `kimi-code/` prefix.
+The inventory has 6 upstream models through preferred native aliases. The review checked Kimi Code 2.9.0 and the Kimi Code models page. Native aliases use the `kimi-code/` prefix.
 
 | ID | Label | Upstream ID | Native efforts | Native default |
 |---|---|---|---|---|
 | `kimi-code/k3.1-pro` | K3.1 Pro | `k3.1-pro` | low, high, max | high |
 | `kimi-code/k3.1-pro-highspeed` | K3.1 Pro Highspeed | `k3.1-pro-highspeed` | low, high, max | high |
-| `kimi-code/k3` | K3 | `k3` | low, high, max | high |
-| `kimi-code/k3-256k` | K3 · 256K | `k3-256k` | low, high, max | high |
+| `kimi-code/k3` | K3 (retiring) | `k3` | low, high, max | high |
+| `kimi-code/k3-256k` | K3 · 256K (retiring) | `k3-256k` | low, high, max | high |
 | `kimi-code/kimi-for-coding` | K2.8 Preview | `kimi-for-coding` | low, high, max | max |
 | `kimi-code/kimi-for-coding-highspeed` | K2.7 Code HighSpeed | `kimi-for-coding-highspeed` | none | not documented |
 
 - Both K3.1 Pro variants require thinking (`thinkingRequired`).
 - K2.8 Preview has no medium level.
-- The old kimi.ai help page lists only four IDs. It is not the inventory source.
+- Kimi will soon retire K3 and K3 256K from the Kimi Code Plan. The replacement is K3.1 Pro.
 - An alias must exist in the native configuration before setup. For how setup resolves a missing preferred alias, see [AI assistants](assistants.md#kimi-kimi-code).
 
 ## Gemini (Antigravity)
 
-The native role field takes a tier, not a model ID. The review checked the Antigravity CLI 1.4.12.
+The native role field takes a tier, not a model ID. The review checked the Antigravity CLI 1.6.1.
 
 | ID | Label | Documented |
 |---|---|---|
@@ -139,27 +145,26 @@ The native role field takes a tier, not a model ID. The review checked the Antig
 | `flash_lite` | Flash Lite | no |
 | `inherit` | Inherit main model | yes |
 
-- The Antigravity subagent documentation lists only `inherit`, `flash` and `pro`. The parser of CLI 1.4.12 also accepts `flash_lite`. Presets that use Flash Lite therefore rely on an undocumented tier.
+- The Antigravity subagent documentation lists only `inherit`, `flash` and `pro`. The agent tool description of CLI 1.6.1 also lists `flash_lite`. Presets that use Flash Lite therefore rely on an undocumented tier.
 - Google does not document which Gemini model each tier uses. The server sets it for each account.
 - The session model inventory of Antigravity is a different surface. The role tier field cannot select it.
 - There is no per-role effort. `--effort` and `/effort` apply to the whole session.
 
 ## Grok (Grok Build)
 
-The inventory has 4 model IDs from the documented xAI model list. The review checked Grok Build 1.0.70.
+The inventory has 4 model IDs from the documented xAI model list. The review checked Grok Build 1.0.104.
 
-The client `efforts` list is `low`, `medium`, `high`, `xhigh` and `max`: the values that Grok Build 1.0.70 accepts in the `effort` field of an agent file. A custom model ID can request these levels. Grok Build drops an agent with any other value.
+The client `efforts` list is `low`, `medium`, `high`, `xhigh` and `max`: the values that Grok Build 1.0.104 accepts in the `effort` field of an agent file. A custom model ID can request these levels. Grok Build drops an agent with any other value.
 
 | ID | Label | Native efforts | Native default |
 |---|---|---|---|
 | `grok-4.7` | Grok 4.7 | low, medium, high, xhigh | high |
-| `grok-4.6` | Grok 4.6 | not verified, none offered | not documented |
-| `grok-4.5` | Grok 4.5 | not verified, none offered | not documented |
-| `grok-build-0.1` | Grok Build 0.1 | none | none |
+| `grok-4.6` | Grok 4.6 | low, medium, high, xhigh | high |
+| `grok-4.5` | Grok 4.5 | low, medium, high, xhigh | high |
+| `grok-build-0.1` | Grok Build 0.1 (retired) | none | none |
 
-- The Grok 4.7 levels and default come from the Grok Build model list (`supports_reasoning_effort`, `reasoning_efforts`) of 1.0.70. They are the same as the API levels in `apiEfforts`. `max` is not listed for Grok 4.7, so APK does not write it for that model.
-- Grok Build 0.1 has no effort setting. Grok Build ignores an effort for a model without effort support.
-- The levels of Grok 4.6 and 4.5 were not verified, so the catalog offers no effort for them.
+- The levels and defaults come from the xAI model pages. `max` is not listed for these models, so APK does not write it for them.
+- xAI ended Grok Build 0.1 on 2026-11-19. It stays in the catalog so that an older setup can be read and explained. No preset uses it.
 - For where APK writes the effort and how Grok Build applies it, see [Roles](roles.md#how-effort-applies).
 
 ## Lifecycle
@@ -167,22 +172,24 @@ The client `efforts` list is `low`, `medium`, `high`, `xhigh` and `max`: the val
 | Model | Status | Date | Scope |
 |---|---|---|---|
 | GPT-5.5 | retired | 2026-10-14 | Codex with ChatGPT sign-in. API-key sign-in keeps access. |
-| Sonnet 4.5 | deprecated since 2026-09-30 | retirement 2026-11-30 | Claude API, Claude Platform on AWS, Claude Models on Google Cloud (Anthropic managed) and Microsoft Foundry. Replacement: `claude-sonnet-5-5`. |
-| Opus 4.5 | active (legacy) | earliest retirement 2026-11-24 | Anthropic-operated platforms and Microsoft Foundry. No deprecation notice. |
-| Haiku 4.5 | active (legacy) | earliest retirement 2026-10-15 | Anthropic-operated platforms and Microsoft Foundry. No deprecation notice. |
+| GPT-5.6 Sol, GPT-5.6 Terra | deprecated since 2026-12-02 | retirement 2026-12-23 | Codex. Replacements: `gpt-6.2-sol` and `gpt-6.1-terra`. |
+| Sonnet 4.5 | retired | 2026-11-30 | Claude API, Claude Platform on AWS, Claude Models on Google Cloud (Anthropic managed) and Microsoft Foundry. Replacement: `claude-sonnet-5-6`. |
+| Opus 4.5 | deprecated since 2026-11-23 | retirement 2027-01-22 | The same platforms. Replacement: `claude-opus-5-6`. |
+| Haiku 4.5 | active (legacy) | earliest retirement 2026-10-15 | The same platforms. No deprecation notice. |
+| K3, K3 256K | retiring | no date on the models page | Kimi Code Plan. Replacement: `kimi-code/k3.1-pro`. |
+| Grok Build 0.1 | retired | 2026-11-19 | xAI API. xAI recommends Grok 4.7 for code. |
 
 Partner platforms set their own schedules:
 
 | Model | Amazon Bedrock | Google Cloud (Google managed) |
 |---|---|---|
-| Sonnet 4.5 | Legacy. End of life 2027-04-08. | No retirement date announced. The earliest retirement date, 2026-09-29, passed. |
-| Opus 4.5 | Not on the legacy list | Earliest retirement 2026-11-24 |
-| Haiku 4.5 | Not on the legacy list | Earliest retirement 2026-12-07 |
+| Sonnet 4.5 | Legacy. End of life 2027-04-08. | Shut down on 2026-12-08 |
+| Opus 4.5 | Legacy. End of life 2027-05-23. | Deprecated. Shutdown 2027-01-22. Existing customers only. |
+| Haiku 4.5 | Not on the legacy list | Not on the deprecations page |
 
-- This is the state on 2026-11-02. Sonnet 4.5 still works for organizations that already have access, so the catalog records it as deprecated, not retired. The Anthropic Models API describes a deprecated model as closed to new adopters, so a new account can already fail with it.
-- The page offers Sonnet 4.5 with the label "Sonnet 4.5 (retires 2026-11-30)". After that date, a role that names `claude-sonnet-4-5-20250929` fails on the Claude API, Claude Platform on AWS, Claude Models on Google Cloud (Anthropic managed) and Microsoft Foundry. Choose Sonnet 5.5 instead.
-- Anthropic gives at least 60 days' notice before it retires a model. Opus 4.5 and Haiku 4.5 had no deprecation notice, so their earliest retirement dates are floors, not scheduled dates. The date for Haiku 4.5, 2026-10-15, passed without an announcement.
-- The Claude Code aliases `sonnet`, `haiku` and `default` can resolve to these 4.5 models on some providers. See [AI assistants](assistants.md#claude-model-aliases-on-other-providers).
+- This is the state on 2026-12-21. A role that names a retired model fails on the platforms in the table.
+- Anthropic gives at least 60 days' notice before it retires a model. The Haiku 4.5 date is a floor, not a scheduled date. It passed without an announcement.
+- The Claude Code alias `haiku` resolves to Haiku 4.5 outside the Anthropic API. See [AI assistants](assistants.md#claude-model-aliases-on-other-providers).
 
 A release does not keep a retired model available. See [Updates and removal](../guide/updates-and-removal.md).
 
@@ -190,10 +197,11 @@ A release does not keep a retired model available. See [Updates and removal](../
 
 A catalog entry does not grant access. The account plan and the provider decide access.
 
-- **GPT-6.1 Terra** launched on 2026-10-26 for the Plus, Pro, Business, Enterprise and Edu plans.
-- **Fable 5.1** requires Claude Code 2.1.257 or later. On Pro it uses usage credits. On Max and Ultra it has its own weekly limit. Some non-interactive native paths bill those credits without a consent prompt. APK does not change billing settings.
-- **K3 and K3.1 Pro** need the Kimi Plus plan (legacy name Moderato) or higher.
-- **The 1M context of K3 and every Highspeed model** need the Kimi Pro plan (legacy name Allegretto) or higher. On Plus, K3 stays at 256K context and still uses about twice the quota of K3 256K.
+- **GPT-6.3 Astra and GPT-6.1 Terra** are for the Plus, Pro, Business, Enterprise and Edu plans. OpenAI rolls out GPT-6.3 Astra in stages.
+- **Opus 5.6 and Sonnet 5.6** require Claude Code 2.1.354 or later. On Enterprise, the organization must allow Opus 5.6. Zero data retention can restrict it.
+- **Fable 5.2** requires Claude Code 2.1.321 or later. **Fable 5.1** requires 2.1.257 or later. Depending on the plan, Fable can use usage credits. Non-interactive runs bill those credits without a consent prompt. APK does not change billing settings.
+- **K3.1 Pro and K3** need the Kimi Plus plan (legacy name Moderato) or higher.
+- **The 1M context of K3.1 Pro and K3, and every Highspeed model** need the Kimi Pro plan (legacy name Allegretto) or higher. On Plus, both stay at 256K context.
 - **Quota:** Kimi documents about twice the quota usage for K3.1 Pro Highspeed compared with K3.1 Pro, and for K3 compared with K3 256K. K2.7 Code HighSpeed uses about three times the quota.
 - **Grok:** account access to each model varies by plan.
 
@@ -201,10 +209,10 @@ A catalog entry does not grant access. The account plan and the provider decide 
 
 Each entry has a `source` URL in `models/catalog.json`. The main sources are:
 
-- ChatGPT: [OpenAI models](https://learn.chatgpt.com/docs/models) and the Codex CLI 0.166.0 bundled and server catalogs.
+- ChatGPT: [OpenAI models](https://learn.chatgpt.com/docs/models) and the Codex CLI 0.179.0 bundled and server catalogs.
 - Claude: [Claude Code model configuration](https://code.claude.com/docs/en/model-config), [model lifecycle](https://platform.claude.com/docs/en/about-claude/model-deprecations), [Bedrock legacy models](https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle-legacy.html) and [Google partner model deprecations](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/deprecations/partner-models).
 - Kimi: [Kimi Code models](https://www.kimi.com/code/docs/en/kimi-code/models) and [membership](https://www.kimi.com/code/docs/en/kimi-code/membership.html).
-- Gemini: [Antigravity subagents](https://antigravity.google/docs/subagents?tab=cli) and the CLI 1.4.12 parser.
-- Grok: [xAI models](https://docs.x.ai/developers/models) and [Grok Build subagents](https://github.com/xai-org/grok-build/blob/main/crates/codegen/xai-grok-pager/docs/user-guide/16-subagents.md).
+- Gemini: [Antigravity subagents](https://antigravity.google/docs/subagents?tab=cli) and CLI 1.6.1.
+- Grok: [xAI models](https://docs.x.ai/developers/models), [xAI release notes](https://docs.x.ai/developers/release-notes) and [Grok Build subagents](https://github.com/xai-org/grok-build/blob/main/crates/codegen/xai-grok-pager/docs/user-guide/16-subagents.md).
 
 For how maintainers update the catalog for a release, see [Model review procedure](../maintainers/model-review.md).

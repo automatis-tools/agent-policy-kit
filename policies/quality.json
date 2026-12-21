@@ -4,31 +4,37 @@
   "clients": {
     "chatgpt": {
       "code": {
-        "model": "gpt-6.1-sol",
-        "effort": "high"
+        "model": "gpt-6.3-astra",
+        "effort": "medium"
       },
       "light": {
-        "model": "gpt-6.1-sol",
+        "model": "gpt-6.2-sol",
         "effort": "medium"
+      },
+      "roles": {
+        "reviewer": {
+          "model": "gpt-6.2-sol",
+          "effort": "high"
+        }
       },
       "avoidModels": []
     },
     "claude": {
       "code": {
-        "model": "claude-opus-5-5",
+        "model": "claude-opus-5-6",
         "effort": "high"
       },
       "light": {
-        "model": "claude-sonnet-5-5",
-        "effort": "medium"
+        "model": "claude-sonnet-5-6",
+        "effort": "low"
       },
       "roles": {
         "explorer": {
-          "model": "claude-opus-5-5",
+          "model": "claude-opus-5-6",
           "effort": "medium"
         },
         "writer": {
-          "model": "claude-opus-5-5",
+          "model": "claude-opus-5-6",
           "effort": "medium"
         }
       },
@@ -36,7 +42,7 @@
     },
     "kimi": {
       "code": {
-        "model": "kimi-code/k3",
+        "model": "kimi-code/k3.1-pro",
         "effort": "high"
       },
       "light": {
@@ -45,11 +51,11 @@
       },
       "roles": {
         "explorer": {
-          "model": "kimi-code/k3",
+          "model": "kimi-code/k3.1-pro",
           "effort": "high"
         },
         "writer": {
-          "model": "kimi-code/k3",
+          "model": "kimi-code/k3.1-pro",
           "effort": "high"
         }
       },
@@ -82,8 +88,8 @@
         "effort": null
       },
       "light": {
-        "model": "grok-build-0.1",
-        "effort": null
+        "model": "grok-4.7",
+        "effort": "low"
       },
       "roles": {
         "explorer": {

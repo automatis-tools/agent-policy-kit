@@ -69,7 +69,9 @@ test('packed configurator produces independent native files that survive npm and
   assert.equal(cli(['--version']).stdout.trim(),packed[0].version);
   const guide=cli(['instructions']);assert.equal(guide.status,0);assert.match(guide.stdout,/configuration-only/);
   for(const name of names) assert.equal(/^(?:hooks\/|\.claude-plugin\/)|^src\/(?:audit|adapters|bindings)\.mjs$/.test(name),false,name);
-  const absent=isolated(bin,['setup','--apply'],{env:{...env,PATH:path.dirname(process.execPath)}});
+  // Only node: the folder of the real node can also hold a globally installed client.
+  const nodeOnly=path.join(consumer,'node-only');fs.mkdirSync(nodeOnly);fs.symlinkSync(process.execPath,path.join(nodeOnly,'node'));
+  const absent=isolated(bin,['setup','--apply'],{env:{...env,PATH:nodeOnly}});
   assert.equal(absent.status,3);assert.equal(JSON.parse(absent.stdout).status,'no_clients');assert.equal(fs.existsSync(state),false);
 
   // Identity + native-file consumer fixtures, never actual vendor/model execution.
@@ -93,7 +95,7 @@ const body=fs.readFileSync(file,'utf8');
 assert.ok(body.includes('apk-'+role));
 if(client==='chatgpt')assert.ok(body.includes('model = '+JSON.stringify(expected[role].model)));
 else if(client==='kimi')assert.ok(body.includes(expected[role].model));
-else if(client==='grok'){assert.match(body,new RegExp('^name: apk-'+role+'$','m'));assert.equal(/^capabilityMode: read-only$/m.test(body),['reviewer','explorer'].includes(role));assert.ok(!/^permission_mode:/m.test(body));assert.ok(!/^(model|effort):/m.test(body));}
+else if(client==='grok'){assert.match(body,new RegExp('^name: apk-'+role+'$','m'));assert.equal(/^capabilityMode: read-only$/m.test(body),['reviewer','explorer'].includes(role));assert.ok(!/^permission_mode:/m.test(body));assert.ok(!/^model:/m.test(body));assert.equal(body.match(/^effort: (.+)$/m)?.[1],['explorer','routine'].includes(role)?'low':undefined);}
 else assert.equal(JSON.parse(body.match(/^model: (.+)$/m)[1]),expected[role].model);
 assert.ok(!body.includes('node_modules')&&!body.includes('agent-policy.mjs'));
 }
@@ -155,9 +157,9 @@ model="k3-256k"
 max_context_size=262144
 support_efforts=["low","high","max"]
 default_effort="high"
-[models."kimi-code/k3-256k"]
+[models."kimi-code/k3.1-pro"]
 provider="managed:kimi-code"
-model="k3-256k"
+model="k3.1-pro"
 max_context_size=262144
 support_efforts=["low","high","max"]
 [models."kimi-code/kimi-for-coding"]

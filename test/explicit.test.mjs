@@ -56,7 +56,7 @@ test('Grok Build accepts role=model, role=model:effort and role=model:native and
  const pinned=validatePolicy(parseExplicitOptions({...valid,grok:'worker=grok-4.7:xhigh,reviewer=grok-4.6:native'},ROLE_IDS));
  assert.deepEqual(rolePreference(pinned.clients.grok,'worker'),{model:'grok-4.7',effort:'xhigh'});assert.deepEqual(rolePreference(pinned.clients.grok,'reviewer'),{model:'grok-4.6',effort:null});
  // The codec accepts the generic level names; the catalog check refuses levels a known model does not list.
- for(const bad of ['worker=grok-4.7:max,reviewer=grok-4.6','worker=grok-4.7,reviewer=grok-4.6:high','worker=grok-4.7:none,reviewer=grok-4.6'])assert.throws(()=>validatePolicy(parseExplicitOptions({...valid,grok:bad},ROLE_IDS)),{code:'INVALID_POLICY'},bad);
+ for(const bad of ['worker=grok-4.7:max,reviewer=grok-4.6','worker=grok-4.7,reviewer=grok-4.6:max','worker=grok-4.7:none,reviewer=grok-4.6'])assert.throws(()=>validatePolicy(parseExplicitOptions({...valid,grok:bad},ROLE_IDS)),{code:'INVALID_POLICY'},bad);
  for(const bad of ['worker=grok-4.7','worker=:high,reviewer=grok-4.6'])assert.throws(()=>parseExplicitOptions({...valid,grok:bad},ROLE_IDS),{code:'INVALID_EXPLICIT_CONFIG'},bad);
  assert.throws(()=>parseExplicitOptions({roles:'worker','max-concurrent':'3','avoid-grok':'grok-4.5'},ROLE_IDS),{code:'INVALID_EXPLICIT_CONFIG'});
  const config={schemaVersion:1,maxConcurrent:3,selectedRoles:['worker'],clients:{grok:{code:{model:'grok-4.7',effort:null},light:{model:'grok-4.7',effort:null},avoidModels:[]}}};

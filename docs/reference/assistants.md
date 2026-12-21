@@ -110,6 +110,7 @@ These rules apply to all assistants except Gemini:
 
 - If `env.CLAUDE_CODE_SUBAGENT_MODEL_FORCE` is `1`, setup returns `claude-force-model-conflict`. That setting forces one model for all subagents, so the role models cannot apply. Change the native setting first.
 - Claude Code 2.1.316 or later reads `CLAUDE_CODE_SUBAGENT_EFFORT`. Earlier versions ignore it.
+- Opus 5.6 and Sonnet 5.6, which Standard and Top-tier use, need Claude Code 2.1.354 or later. On Enterprise, the organization must allow Opus 5.6. Zero data retention can also restrict it. APK does not check the version or the access.
 
 #### Auto-compact window
 
@@ -130,20 +131,16 @@ Setup and `show` report the variable and any `modelSettings` entry that outranks
 
 #### Claude model aliases on other providers
 
-APK writes a Claude alias such as `sonnet` or `haiku` as it is. Claude Code resolves the alias for each provider. The presets use versioned IDs, not aliases. A role that you set to an alias in Custom can resolve to an older model outside the Anthropic API. On 2026-11-02, the Claude Code documentation gave these resolutions:
+APK writes a Claude alias such as `sonnet` or `haiku` as it is. Claude Code resolves the alias for each provider. The presets use versioned IDs, not aliases. A role that you set to an alias in Custom can resolve to an older model outside the Anthropic API. On 2026-12-21, the Claude Code documentation gave these resolutions:
 
-| Provider | `sonnet` | `haiku` |
-|---|---|---|
-| Anthropic API | Sonnet 5.5 | Haiku 5.5 |
-| Claude Platform on AWS | Sonnet 4.6 | Haiku 4.5 |
-| Amazon Bedrock, Google Cloud's Agent Platform | Sonnet 4.5 | Haiku 4.5 |
-| Microsoft Foundry | Sonnet 4.5 | Haiku 4.5 |
+| Provider | `opus` | `sonnet` | `haiku` |
+|---|---|---|---|
+| Anthropic API | Opus 5.6 | Sonnet 5.6 | Haiku 5.5 |
+| Claude Platform on AWS, Claude Models on Google Cloud (Anthropic managed), Amazon Bedrock, Google Cloud's Agent Platform, Microsoft Foundry | Opus 5.6 | Sonnet 5.6 | Haiku 4.5 |
 
-- On Microsoft Foundry, the `default` model setting is also Sonnet 4.5.
-- Sonnet 4.5 is deprecated. On Bedrock and Agent Platform it stays available until the partner's own date: Bedrock lists it as Legacy with end of life on 2027-04-08, and Google announces no date. See [Model catalog](model-catalog.md#lifecycle).
-- Haiku 4.5 is active (legacy) and has no deprecation notice.
-- **Foundry risk after 2026-11-30:** Foundry follows the Claude API lifecycle, so Sonnet 4.5 retires there on 2026-11-30. Unless Claude Code changes its Foundry defaults, `sonnet` and `default` then name a retired model. Bedrock and Agent Platform show a notice and fall back to an earlier version of an unavailable alias default. Foundry has no such startup check, so Foundry users see errors instead.
-- On Foundry, pin a newer Sonnet before 2026-11-30: set `ANTHROPIC_DEFAULT_SONNET_MODEL` to a Sonnet 5.x or Sonnet 4.6 deployment, or choose a full model ID for each role and for the main model.
+- An alias can give an earlier version on some Bedrock regions, or when the organization has not allowed the listed version. In a Claude apps gateway, the gateway sets the version.
+- `fable` gives Fable 5.2, or Fable 5 in a Claude apps gateway.
+- Haiku 4.5 is active (legacy) and has no deprecation notice. See [Model catalog](model-catalog.md#lifecycle).
 - Claude Code warns when a requested model has a scheduled retirement date. The check also covers a `model` in subagent frontmatter, so it covers APK role files.
 
 ### Kimi (Kimi Code)
@@ -154,7 +151,7 @@ Kimi needs provisioned model entries. APK never creates aliases, providers or cr
 - If a preferred catalog alias is missing, setup looks for exactly one existing alias with the same upstream model and uses it. The result then has the warning `kimi-catalog-alias-resolved`. If more than one alias matches, setup returns `kimi-catalog-alias-ambiguous`.
 - If a resolved alias is in the avoid list, setup returns `kimi-resolved-model-avoided`.
 - The alias `primary` is reserved and cannot be a pool entry.
-- If thinking is off (`thinking.enabled = false`) and a selected alias needs thinking, setup returns `kimi-thinking-disabled`. Both K3.1 Pro variants need thinking. APK does not change the thinking setting.
+- If thinking is off (`thinking.enabled = false`) and a selected alias needs thinking, setup returns `kimi-thinking-disabled`. Both K3.1 Pro variants need thinking, and the Standard and Top-tier presets use K3.1 Pro. APK does not change the thinking setting.
 
 Kimi sets effort for each alias, not for each role. The effort rules and their refusal codes are in [Roles](roles.md#kimi-alias-effort).
 
@@ -173,7 +170,7 @@ Issue #27 tested whether a named agent such as `apk-reviewer` can have its own e
 
 - APK writes a role effort as `effort: <level>` in the frontmatter of `~/.grok/agents/apk-<role>.md`. A role with the native default gets no `effort` line.
 - Grok Build 1.0.70 accepts `low`, `medium`, `high`, `xhigh` and `max` in this field. For any other value, Grok Build drops the whole agent without a warning. `grok inspect --json` with an isolated `GROK_HOME` confirmed both cases. APK writes only the levels that the [model catalog](model-catalog.md#grok-grok-build) lists for a known model.
-- Grok Build applies the effort only when the model supports effort. Grok 4.7 lists `low`, `medium`, `high` and `xhigh`, with `high` as its default. Grok Build 0.1 has no effort setting, so Grok Build ignores an effort for it.
+- Grok Build applies the effort only when the model supports effort. Grok 4.7, 4.6 and 4.5 list `low`, `medium`, `high` and `xhigh`, with `high` as the default. `grok inspect --json` of 1.0.104 with an isolated `GROK_HOME` accepts the same five values as 1.0.70 and drops an agent with another value.
 - A role without an effort runs at the default effort of its model, not at the main session effort. The reason: APK pins the model of each role in `[subagents.models]`, and Grok Build gives a pinned model the default effort from its model list. For Grok 4.7 the default is `high`. Exceptions: the `--effort` option of Grok Build applies to all models, and `[models].default_reasoning_effort` applies to the default model.
 - Grok Build uses this order: a spawn override from the harness, then a Grok role with the same name as the agent (`[subagents.roles.apk-<role>]` or `~/.grok/roles/apk-<role>.toml`), then the agent frontmatter, then the default of the model. The parent model cannot select an effort when it spawns a subagent. APK writes no Grok roles.
 - Not checked: a live model task. Grok Build has no command that shows the resolved subagent effort without a model run. The source is a public sync from 2026-09-29, and the error and log text of these code paths occurs in the 1.0.70 program.

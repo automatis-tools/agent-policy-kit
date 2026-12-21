@@ -74,13 +74,14 @@ Any change to a model or effort sets the assistant to **Custom**. Selecting **Cu
 
 When you edit Kimi, Gemini or Grok, a short note above the table tells how that assistant applies effort. Screen readers read the note with the model and effort controls of each role. The **All** view shows no note, because it has no model table.
 
-For Kimi, roles that use the same model alias share one effort. A change to one of these roles changes all of them. For Grok, the page offers the effort levels of the model: low, medium, high and xhigh for Grok 4.7, and none for Grok 4.6, Grok 4.5 and Grok Build 0.1. A custom Grok model ID offers every level that Grok Build accepts. Grok Build applies an effort only when the model supports effort. A Grok role without an effort runs at the default effort of its model. The [assistants reference](../reference/assistants.md) explains these limits.
+For Kimi, roles that use the same model alias share one effort. A change to one of these roles changes all of them. For Grok, the page offers the effort levels of the model: low, medium, high and xhigh for Grok 4.7, 4.6 and 4.5, and none for the retired Grok Build 0.1. A custom Grok model ID offers every level that Grok Build accepts. Grok Build applies an effort only when the model supports effort. A Grok role without an effort runs at the default effort of its model. The [assistants reference](../reference/assistants.md) explains these limits.
 
 ### Use the top models switch
 
 The top models switch is shown in Top-tier mode for assistants that have a top model. Its label names each model and effort. When you edit one assistant, the label is `Use <model · effort> for code, review and tests`. In the **All** view, it is `Use top models (…) for code, review and tests` and lists the top model of each assistant.
 
-- Turn the switch on to use the top model for the Coder, Reviewer and Test writer roles.
+- Turn the switch on to use the top model for the Coder, Reviewer and Test writer roles. For ChatGPT it changes only the Coder and the Test writer.
+- For Kimi the switch raises the effort of a shared alias, so every role on that alias gets the same effort.
 - Turn the switch off to go back to the Top-tier values.
 
 The switch changes only code roles that have no role-specific Top-tier value. The top model for each assistant is listed in the [presets reference](../reference/presets.md).
@@ -112,11 +113,11 @@ The command always lists every selected assistant and role with its model and ef
 A generated command has this form:
 
 ```sh
-npx --yes --ignore-scripts --package agent-policy-kit@0.6.0 agent-policy setup \
+npx --yes --ignore-scripts --package agent-policy-kit@0.7.0 agent-policy setup \
   --roles 'reviewer,explorer' \
   --max-concurrent 3 \
-  --chatgpt 'reviewer=gpt-6.1-sol:high,explorer=gpt-6-luna:high' \
-  --claude 'reviewer=claude-sonnet-5-5:high,explorer=claude-haiku-5-5:medium' \
+  --chatgpt 'reviewer=gpt-6.2-sol:high,explorer=gpt-6-luna:high' \
+  --claude 'reviewer=claude-sonnet-5-6:high,explorer=claude-haiku-5-5:medium' \
   --apply
 ```
 
@@ -134,7 +135,7 @@ The [Commands](commands.md#explicit-tool-arguments) reference describes this syn
 Under step 4, the box **You can undo the setup** shows the command that removes the APK settings. The command is pinned to the release of the page, for example:
 
 ```sh
-npx --yes --ignore-scripts --package agent-policy-kit@0.6.0 agent-policy uninstall --apply
+npx --yes --ignore-scripts --package agent-policy-kit@0.7.0 agent-policy uninstall --apply
 ```
 
 The removal restores the settings that you had before APK and keeps your unrelated edits. It uses the receipts that setup saves in the state directory, `~/.agent-policy-kit` by default. Keep this directory.

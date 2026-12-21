@@ -1,16 +1,16 @@
 # Partial example: merge into the native config, never append duplicate tables.
-# The two aliases must already be provisioned with compatible model metadata.
+# K3.1 Pro needs thinking mode. The two aliases must already be provisioned with compatible model metadata.
 # Preserve provider/login entries. Remove a conflicting section-wide
 # secondary_model.default_effort so per-entry efforts can differ.
 
 [secondary_model]
-default_model = "kimi-code/k3"
+default_model = "kimi-code/k3.1-pro"
 
 [secondary_model.models]
-"kimi-code/k3" = "Code changes, debugging and review. Use high effort."
+"kimi-code/k3.1-pro" = "Code changes, debugging and review. Use high effort."
 "kimi-code/kimi-for-coding" = "File search, facts and routine work. Use low effort."
 
-[models."kimi-code/k3".overrides]
+[models."kimi-code/k3.1-pro".overrides]
 default_effort = "high"
 
 [models."kimi-code/kimi-for-coding".overrides]

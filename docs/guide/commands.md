@@ -9,10 +9,10 @@ APK needs Node.js 22.13 or later in the 22 line, or Node.js 24 or later.
 Run a pinned release with `npx`:
 
 ```sh
-npx --yes --ignore-scripts --package agent-policy-kit@0.6.0 agent-policy <command> [options]
+npx --yes --ignore-scripts --package agent-policy-kit@0.7.0 agent-policy <command> [options]
 ```
 
-- `--package agent-policy-kit@0.6.0` selects the configuration release. The package version is the release version.
+- `--package agent-policy-kit@0.7.0` selects the configuration release. The package version is the release version.
 - `--ignore-scripts` prevents npm install scripts.
 - `--yes` lets npx download the package without a prompt.
 
@@ -94,9 +94,9 @@ The configurator generates this mode. You can also write it yourself.
 agent-policy setup \
   --roles 'reviewer,explorer' \
   --max-concurrent 3 \
-  --chatgpt 'reviewer=gpt-6.1-sol:high,explorer=gpt-6-luna:high' \
-  --avoid-chatgpt 'gpt-6-astra' \
-  --claude 'reviewer=claude-sonnet-5-5:high,explorer=claude-haiku-5-5:native' \
+  --chatgpt 'reviewer=gpt-6.2-sol:high,explorer=gpt-6-luna:high' \
+  --avoid-chatgpt 'gpt-6.3-astra' \
+  --claude 'reviewer=claude-sonnet-5-6:high,explorer=claude-haiku-5-5:native' \
   --claude-max-concurrent 2 \
   --gemini 'reviewer=pro,explorer=flash' \
   --grok 'reviewer=grok-4.7:xhigh,explorer=grok-4.7'

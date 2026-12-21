@@ -25,4 +25,4 @@ Active work counts the 10-minute intervals that contain at least one model respo
 
 The Claude Code logs showed the same pattern. When subagents inherited Opus, they produced 2.7 times as many output tokens as the main session. With roles on Sonnet and Haiku, they produced 0.16 times as many. The sample with roles covers one day.
 
-For the model choices of each preset, see [presets](../reference/presets.md). For the evidence behind those choices, see the [2026-11-01 model review](2026-11-01-model-review.md).
+For the model choices of each preset, see [presets](../reference/presets.md). For the evidence behind those choices, see the [2026-12-21 model review](2026-12-21-model-review.md).

@@ -134,7 +134,7 @@ const body=await fs.readFile(${JSON.stringify(role)},'utf8');if(!body.includes('
   assert.equal(fs.readFileSync(role,'utf8'),bodyB,'normal setup must preserve saved B rather than silently downgrade templates');
   const a=parse(run('A',['setup','--release','--apply']));assert.equal(a.status,'configured');assert.ok(a.results.filter(r=>['configured','unchanged'].includes(r.status)).every(r=>r.appliedReleaseVersion===CURRENT_VERSION));
   assert.doesNotMatch(fs.readFileSync(role,'utf8'),/Fixture B|fixture-code-v2/);
-  assert.match(fs.readFileSync(role,'utf8'),/gpt-6.1-sol/);assert.equal(JSON.parse(fs.readFileSync(claude)).theme,'dark');
+  assert.match(fs.readFileSync(role,'utf8'),/gpt-6\.2-sol/);assert.equal(JSON.parse(fs.readFileSync(claude)).theme,'dark');
   assert.equal(parse(run('B',['uninstall','--apply'])).status,'completed','current generator must not invalidate older ownership');
   const restored=fs.readFileSync(codex,'utf8').replace(/\s*=\s*/g,'=');assert.match(restored,/max_concurrent_threads_per_session=9/);assert.match(restored,/enabled=false/);assert.match(restored,/later user comment/);assert.match(restored,/model_reasoning_effort="ultra"/);
   assert.deepEqual(JSON.parse(fs.readFileSync(claude)),{model:'opus',theme:'dark',env:{USER_SECRET:'PRIVATE_SENTINEL'}});

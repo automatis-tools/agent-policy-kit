@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "reviewedAt": "2026-11-02",
+  "reviewedAt": "2026-12-21",
   "scope": "Documented/native coding-tool selectors at this release; account access and custom deployment IDs vary.",
   "clients": {
     "chatgpt": {
@@ -14,9 +14,88 @@
         "xhigh",
         "max"
       ],
-      "observedClientVersion": "0.166.0",
-      "observation": "codex debug models --bundled: 9 visible selectors; 3 hidden specialized/utility entries excluded. The signed-in server catalog (2026-11-01) lists 8 visible selectors without GPT-5.5, the hidden gpt-reserve entry and a medium default for GPT-6 Astra.",
+      "observedClientVersion": "0.179.0",
+      "observation": "codex debug models --bundled: 12 visible selectors; 3 hidden specialized/utility entries excluded. The signed-in server catalog (2026-12-21) lists 9 visible selectors: it has no GPT-5.5 and hides GPT-5.6 Sol and GPT-5.6 Terra. It also has the hidden gpt-reserve entry and a medium default for GPT-6.3 Astra and GPT-6 Astra.",
       "models": [
+        {
+          "id": "gpt-6.3-astra",
+          "label": "GPT-6.3 Astra",
+          "efforts": [
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ],
+          "defaultEffort": "medium",
+          "source": "https://developers.openai.com/api/docs/models/gpt-6.3-astra",
+          "kind": "model",
+          "apiEfforts": [
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ],
+          "apiDefaultEffort": null,
+          "nativeSource": "https://learn.chatgpt.com/docs/models",
+          "delegationModes": [
+            "ultra"
+          ],
+          "bundledDefaultEffort": "low"
+        },
+        {
+          "id": "gpt-6.2-sol",
+          "label": "GPT-6.2 Sol",
+          "efforts": [
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ],
+          "defaultEffort": "low",
+          "source": "https://developers.openai.com/api/docs/models/gpt-6.2-sol",
+          "kind": "model",
+          "apiEfforts": [
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ],
+          "apiDefaultEffort": null,
+          "nativeSource": "https://learn.chatgpt.com/docs/models",
+          "delegationModes": [
+            "ultra"
+          ]
+        },
+        {
+          "id": "gpt-6.2-astra",
+          "label": "GPT-6.2 Astra",
+          "efforts": [
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ],
+          "defaultEffort": "low",
+          "source": "https://developers.openai.com/api/docs/models/gpt-6.2-astra",
+          "kind": "model",
+          "apiEfforts": [
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ],
+          "apiDefaultEffort": null,
+          "nativeSource": "https://learn.chatgpt.com/docs/models",
+          "delegationModes": [
+            "ultra"
+          ]
+        },
         {
           "id": "gpt-6-astra",
           "label": "GPT-6 Astra",
@@ -150,7 +229,7 @@
         },
         {
           "id": "gpt-5.6-sol",
-          "label": "GPT-5.6 Sol",
+          "label": "GPT-5.6 Sol (retires 2026-12-23)",
           "efforts": [
             "low",
             "medium",
@@ -173,11 +252,20 @@
           "nativeSource": "https://learn.chatgpt.com/docs/models",
           "delegationModes": [
             "ultra"
-          ]
+          ],
+          "lifecycle": {
+            "status": "deprecated",
+            "deprecationDate": "2026-12-02",
+            "retirementDate": "2026-12-23",
+            "replacement": "gpt-6.2-sol",
+            "scope": "Codex. The model release notes list exceptions.",
+            "note": "Codex removed the model from the picker for most users on 2026-12-02 and switches affected threads to the replacement from 2026-12-23.",
+            "source": "https://learn.chatgpt.com/docs/models"
+          }
         },
         {
           "id": "gpt-5.6-terra",
-          "label": "GPT-5.6 Terra",
+          "label": "GPT-5.6 Terra (retires 2026-12-23)",
           "efforts": [
             "low",
             "medium",
@@ -200,7 +288,16 @@
           "nativeSource": "https://learn.chatgpt.com/docs/models",
           "delegationModes": [
             "ultra"
-          ]
+          ],
+          "lifecycle": {
+            "status": "deprecated",
+            "deprecationDate": "2026-12-02",
+            "retirementDate": "2026-12-23",
+            "replacement": "gpt-6.1-terra",
+            "scope": "Codex. The model release notes list exceptions.",
+            "note": "Codex removed the model from the picker for most users on 2026-12-02 and switches affected threads to the replacement from 2026-12-23.",
+            "source": "https://learn.chatgpt.com/docs/models"
+          }
         },
         {
           "id": "gpt-5.6-luna",
@@ -273,7 +370,7 @@
           "reason": "hidden undocumented selector in the server catalog"
         }
       ],
-      "note": "Efforts follow the bundled Codex CLI 0.166.0 catalog. Defaults follow the signed-in server catalog of 2026-11-01 where it differs (bundledDefaultEffort keeps the bundled value). API capabilities are separate apiEfforts/apiDefaultEffort metadata. Ultra is a delegating execution mode, recorded separately and not offered as ordinary subagent effort. An API-supported level absent from the native catalog is unverified for manual per-role configuration, not proven runtime-rejected. GPT-5.5 left Codex for ChatGPT sign-in on 2026-10-14 and remains for API-key sign-in."
+      "note": "Efforts follow the bundled Codex CLI 0.179.0 catalog. Defaults follow the signed-in server catalog of 2026-12-21 where it differs (bundledDefaultEffort keeps the bundled value). API capabilities are separate apiEfforts/apiDefaultEffort metadata. Ultra is a delegating execution mode, recorded separately and not offered as ordinary subagent effort. Persistent is a long-running mode of GPT-6.3 Astra and is not offered either. An API-supported level absent from the native catalog is unverified for manual per-role configuration, not proven runtime-rejected. GPT-5.5 left Codex for ChatGPT sign-in on 2026-10-14 and remains for API-key sign-in."
     },
     "claude": {
       "label": "Claude",
@@ -284,7 +381,7 @@
         "xhigh",
         "max"
       ],
-      "observedClientVersion": "2.1.316",
+      "observedClientVersion": "2.1.354",
       "models": [
         {
           "id": "sonnet",
@@ -341,10 +438,52 @@
             "xhigh",
             "max"
           ],
-          "defaultEffort": "high",
+          "defaultEffort": "medium",
           "source": "https://code.claude.com/docs/en/sub-agents#choose-a-model",
           "kind": "alias",
           "effortResolution": "Depends on the resolved model and provider; requested levels can be clamped or ignored by Claude Code."
+        },
+        {
+          "id": "claude-fable-5-2",
+          "label": "Fable 5.2",
+          "efforts": [
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ],
+          "defaultEffort": "medium",
+          "source": "https://code.claude.com/docs/en/model-config",
+          "kind": "model"
+        },
+        {
+          "id": "claude-opus-5-6",
+          "label": "Opus 5.6",
+          "efforts": [
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ],
+          "defaultEffort": "medium",
+          "source": "https://code.claude.com/docs/en/model-config",
+          "kind": "model"
+        },
+        {
+          "id": "claude-sonnet-5-6",
+          "label": "Sonnet 5.6",
+          "efforts": [
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ],
+          "defaultEffort": "medium",
+          "source": "https://code.claude.com/docs/en/model-config",
+          "kind": "model"
         },
         {
           "id": "claude-fable-5-1",
@@ -500,7 +639,7 @@
         },
         {
           "id": "claude-opus-4-5-20251101",
-          "label": "Opus 4.5",
+          "label": "Opus 4.5 (retires 2027-01-22)",
           "efforts": [],
           "defaultEffort": null,
           "source": "https://code.claude.com/docs/en/model-config#adjust-effort-level",
@@ -513,14 +652,23 @@
           "apiDefaultEffort": null,
           "apiSource": "https://platform.claude.com/docs/en/build-with-claude/effort",
           "lifecycle": {
-            "status": "active",
-            "earliestRetirement": "2026-11-24",
+            "status": "deprecated",
+            "deprecationDate": "2026-11-23",
+            "retirementDate": "2027-01-22",
+            "replacement": "claude-opus-5-6",
             "scope": "Claude API, Claude Platform on AWS, Claude Models on Google Cloud (Anthropic managed) and Microsoft Foundry",
-            "note": "Legacy model with no deprecation notice. The date is a floor, not a scheduled retirement; Anthropic gives at least 60 days' notice.",
             "partners": [
               {
+                "platform": "Amazon Bedrock",
+                "status": "legacy",
+                "endOfLife": "2027-05-23",
+                "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle-legacy.html"
+              },
+              {
                 "platform": "Google Cloud (Google managed)",
-                "earliestRetirement": "2026-11-24",
+                "status": "deprecated",
+                "endOfLife": "2027-01-22",
+                "note": "Available to existing customers only.",
                 "source": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/deprecations/partner-models"
               }
             ],
@@ -529,16 +677,16 @@
         },
         {
           "id": "claude-sonnet-4-5-20250929",
-          "label": "Sonnet 4.5 (retires 2026-11-30)",
+          "label": "Sonnet 4.5 (retired)",
           "efforts": [],
           "defaultEffort": null,
           "source": "https://code.claude.com/docs/en/model-config",
           "kind": "model",
           "lifecycle": {
-            "status": "deprecated",
+            "status": "retired",
             "deprecationDate": "2026-09-30",
             "retirementDate": "2026-11-30",
-            "replacement": "claude-sonnet-5-5",
+            "replacement": "claude-sonnet-5-6",
             "scope": "Claude API, Claude Platform on AWS, Claude Models on Google Cloud (Anthropic managed) and Microsoft Foundry",
             "partners": [
               {
@@ -549,8 +697,9 @@
               },
               {
                 "platform": "Google Cloud (Google managed)",
-                "note": "No retirement date announced. The earliest retirement date, 2026-09-29, passed.",
-                "source": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/claude/sonnet-4-5"
+                "status": "retired",
+                "endOfLife": "2026-12-08",
+                "source": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/deprecations/partner-models"
               }
             ],
             "source": "https://platform.claude.com/docs/en/about-claude/model-deprecations"
@@ -571,7 +720,7 @@
             "partners": [
               {
                 "platform": "Google Cloud (Google managed)",
-                "earliestRetirement": "2026-12-07",
+                "note": "The deprecations page of 2026-12-21 does not list this model.",
                 "source": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/deprecations/partner-models"
               }
             ],
@@ -594,7 +743,7 @@
           "effortResolution": "Depends on the resolved model and provider; requested levels can be clamped or ignored by Claude Code."
         }
       ],
-      "note": "Full model IDs use the current Claude Code native effort table, which differs from API support for Opus 4.5. Alias/inherit efforts are possible requested levels, not a guarantee for every resolved provider model; unsupported levels can clamp or be ignored. Current account access and provider alias resolution vary. Claude Code 2.1.316 adds CLAUDE_CODE_SUBAGENT_EFFORT for subagents that name no effort; earlier versions ignore it. CLAUDE_CODE_EFFORT_LEVEL still overrides subagent effort frontmatter.",
+      "note": "Full model IDs use the current Claude Code native effort table, which differs from API support for Opus 4.5. Alias/inherit efforts are possible requested levels, not a guarantee for every resolved provider model; unsupported levels can clamp or be ignored. Current account access and provider alias resolution vary. Opus 5.6 and Sonnet 5.6 need Claude Code 2.1.354 or later, and Fable 5.2 needs 2.1.321 or later. On Enterprise, the organization must allow Opus 5.6, and zero data retention can restrict it. Claude Code 2.1.316 or later reads CLAUDE_CODE_SUBAGENT_EFFORT for subagents that name no effort; earlier versions ignore it. CLAUDE_CODE_EFFORT_LEVEL still overrides subagent effort frontmatter.",
       "excluded": [
         {
           "id": "best",
@@ -658,7 +807,7 @@
         },
         {
           "id": "kimi-code/k3",
-          "label": "K3",
+          "label": "K3 (retiring)",
           "efforts": [
             "low",
             "high",
@@ -668,11 +817,18 @@
           "source": "https://www.kimi.com/code/docs/en/kimi-code/models",
           "kind": "native-alias",
           "upstreamModelId": "k3",
-          "planRequirement": "Plus (Moderato) or higher; 1M context requires Pro (Allegretto) or higher"
+          "planRequirement": "Plus (Moderato) or higher; 1M context requires Pro (Allegretto) or higher",
+          "lifecycle": {
+            "status": "deprecated",
+            "replacement": "kimi-code/k3.1-pro",
+            "scope": "Kimi Code Plan",
+            "note": "Kimi says that the model will soon be retired and gives no date on the models page.",
+            "source": "https://www.kimi.com/code/docs/en/kimi-code/models"
+          }
         },
         {
           "id": "kimi-code/k3-256k",
-          "label": "K3 · 256K",
+          "label": "K3 · 256K (retiring)",
           "efforts": [
             "low",
             "high",
@@ -681,7 +837,14 @@
           "defaultEffort": "high",
           "source": "https://www.kimi.com/code/docs/en/kimi-code/models",
           "kind": "native-alias",
-          "upstreamModelId": "k3-256k"
+          "upstreamModelId": "k3-256k",
+          "lifecycle": {
+            "status": "deprecated",
+            "replacement": "kimi-code/k3.1-pro",
+            "scope": "Kimi Code Plan",
+            "note": "Kimi says that the model will soon be retired and gives no date on the models page.",
+            "source": "https://www.kimi.com/code/docs/en/kimi-code/models"
+          }
         },
         {
           "id": "kimi-code/kimi-for-coding",
@@ -706,14 +869,14 @@
           "upstreamModelId": "kimi-for-coding-highspeed"
         }
       ],
-      "note": "Current Kimi Code docs list six model IDs; the older kimi.ai/help page still lists four. K3.1 Pro and Highspeed require thinking and support low/high/max, default high. These are preferred native aliases: setup resolves a missing preferred alias only to a unique provisioned match; no provider identity is invented. Account tier controls access. K3 and K3.1 Pro require the Plus (Moderato) plan or higher. The 1M context of K3 and every Highspeed model require Pro (Allegretto) or higher; on Plus, k3 stays at 256K context and uses about twice the quota of k3-256k. K2.7 Code HighSpeed uses about three times the quota.",
-      "observedClientVersion": "2.4.1",
-      "observation": "Kimi Code CLI 2.4.0 and 2.4.1: all six documented preferred aliases and native effort/default capabilities corroborated through whitelisted provisioned metadata; no credentials or custom account aliases retained."
+      "note": "Current Kimi Code docs list six model IDs. K3 and K3 256K are marked as retiring soon with K3.1 Pro as the replacement. K3.1 Pro and Highspeed require thinking and support low/high/max, default high. These are preferred native aliases: setup resolves a missing preferred alias only to a unique provisioned match; no provider identity is invented. Account tier controls access. K3 and K3.1 Pro require the Plus (Moderato) plan or higher. The 1M context of K3 and K3.1 Pro and every Highspeed model require Pro (Allegretto) or higher; on Plus, K3.1 Pro and K3 stay at 256K context. K3 uses about twice the quota of k3-256k. K2.7 Code HighSpeed uses about three times the quota.",
+      "observedClientVersion": "2.9.0",
+      "observation": "Kimi Code CLI 2.9.0: the client version was read. Model IDs, efforts and defaults follow the Kimi Code models page of 2026-12-21; no credentials or custom account aliases retained."
     },
     "gemini": {
       "label": "Gemini",
       "efforts": [],
-      "observedClientVersion": "1.4.12",
+      "observedClientVersion": "1.6.1",
       "models": [
         {
           "id": "pro",
@@ -739,7 +902,7 @@
           "source": "https://antigravity.google/docs/subagents?tab=cli",
           "kind": "tier",
           "documented": false,
-          "nativeSource": "Antigravity CLI 1.4.12 agent-file parser"
+          "nativeSource": "Antigravity CLI 1.6.1 agent tool description"
         },
         {
           "id": "inherit",
@@ -750,7 +913,7 @@
           "kind": "tier"
         }
       ],
-      "note": "Native per-subagent selectors are tiers, not the session model inventory. The CLI 1.4.12 parser accepts inherit/flash_lite/flash/pro; the public subagent documentation lists only inherit, flash and pro, so flash_lite is undocumented. Google does not document which Gemini model each tier uses; the server sets it per account. Per-role effort is not exposed by the agent-file schema; --effort and /effort apply to the whole session."
+      "note": "Native per-subagent selectors are tiers, not the session model inventory. CLI 1.6.1 lists inherit/flash_lite/flash/pro in its agent tool description; the public subagent documentation lists only inherit, flash and pro, so flash_lite is undocumented. Google does not document which Gemini model each tier uses; the server sets it per account. Per-role effort is not exposed by the agent-file schema; --effort and /effort apply to the whole session."
     },
     "grok": {
       "label": "Grok",
@@ -761,7 +924,7 @@
         "xhigh",
         "max"
       ],
-      "observedClientVersion": "1.0.70",
+      "observedClientVersion": "1.0.104",
       "models": [
         {
           "id": "grok-4.7",
@@ -787,32 +950,64 @@
         {
           "id": "grok-4.6",
           "label": "Grok 4.6",
-          "efforts": [],
-          "defaultEffort": null,
-          "source": "https://docs.x.ai/developers/models",
+          "efforts": [
+            "low",
+            "medium",
+            "high",
+            "xhigh"
+          ],
+          "defaultEffort": "high",
+          "source": "https://docs.x.ai/developers/models/grok-4.6",
           "nativeSource": "https://github.com/xai-org/grok-build/blob/main/crates/codegen/xai-grok-pager/docs/user-guide/16-subagents.md",
-          "kind": "model"
+          "kind": "model",
+          "apiEfforts": [
+            "low",
+            "medium",
+            "high",
+            "xhigh"
+          ],
+          "apiDefaultEffort": "high"
         },
         {
           "id": "grok-4.5",
           "label": "Grok 4.5",
-          "efforts": [],
-          "defaultEffort": null,
-          "source": "https://docs.x.ai/developers/models",
+          "efforts": [
+            "low",
+            "medium",
+            "high",
+            "xhigh"
+          ],
+          "defaultEffort": "high",
+          "source": "https://docs.x.ai/developers/models/grok-4.5",
           "nativeSource": "https://github.com/xai-org/grok-build/blob/main/crates/codegen/xai-grok-pager/docs/user-guide/16-subagents.md",
-          "kind": "model"
+          "kind": "model",
+          "apiEfforts": [
+            "low",
+            "medium",
+            "high",
+            "xhigh"
+          ],
+          "apiDefaultEffort": "high"
         },
         {
           "id": "grok-build-0.1",
-          "label": "Grok Build 0.1",
+          "label": "Grok Build 0.1 (retired)",
           "efforts": [],
           "defaultEffort": null,
-          "source": "https://docs.x.ai/developers/models",
+          "source": "https://docs.x.ai/developers/release-notes",
           "nativeSource": "https://github.com/xai-org/grok-build/blob/main/crates/codegen/xai-grok-pager/docs/user-guide/16-subagents.md",
-          "kind": "model"
+          "kind": "model",
+          "lifecycle": {
+            "status": "retired",
+            "retirementDate": "2026-11-19",
+            "replacement": "grok-4.7",
+            "scope": "xAI API",
+            "note": "xAI names no replacement ID; it recommends Grok 4.7 for code. Grok Build 1.0.104 no longer contains this model ID.",
+            "source": "https://docs.x.ai/developers/release-notes"
+          }
         }
       ],
-      "note": "Per-subagent models are set in config.toml [subagents.models]; model IDs follow the documented xAI model list and account access varies. APK writes a role effort as effort in the agent frontmatter (agents/apk-<role>.md); Grok Build 1.0.70 accepts low/medium/high/xhigh/max there and drops the whole agent for any other value. The effort applies only when the model supports effort: Grok 4.7 lists low/medium/high/xhigh with default high, Grok Build 0.1 has no configurable effort, and the effort levels of Grok 4.6 and 4.5 are not verified. A role without an effort runs at the default effort of its pinned model, not at the main session effort; a role named like the agent ([subagents.roles.<agent>] reasoning_effort) or a harness spawn override wins over the frontmatter. [subagents] max_concurrent is a native cap."
+      "note": "Per-subagent models are set in config.toml [subagents.models]; model IDs follow the documented xAI model list and account access varies. APK writes a role effort as effort in the agent frontmatter (agents/apk-<role>.md); Grok Build 1.0.104 accepts low/medium/high/xhigh/max there and drops the whole agent for any other value. The effort applies only when the model supports effort: Grok 4.7, 4.6 and 4.5 list low/medium/high/xhigh with default high. Grok Build 0.1 had no configurable effort; xAI ended it on 2026-11-19. A role without an effort runs at the default effort of its pinned model, not at the main session effort; a role named like the agent ([subagents.roles.<agent>] reasoning_effort) or a harness spawn override wins over the frontmatter. [subagents] max_concurrent is a native cap."
     }
   }
 }

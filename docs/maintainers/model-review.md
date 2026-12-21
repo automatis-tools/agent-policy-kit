@@ -1,6 +1,6 @@
 # Review models and presets
 
-This document gives the procedure to review the model catalog and the presets for a configuration release. It is for maintainers. It tells you which inputs to collect, what to check for each assistant, how to record sources and dates, and which files to update together. The [2026-11-01 model review](../research/2026-11-01-model-review.md) is an example of the result.
+This document gives the procedure to review the model catalog and the presets for a configuration release. It is for maintainers. It tells you which inputs to collect, what to check for each assistant, how to record sources and dates, and which files to update together. The [2026-12-21 model review](../research/2026-12-21-model-review.md) is an example of the result.
 
 ## Principles
 

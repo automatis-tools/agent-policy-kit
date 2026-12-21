@@ -7,8 +7,10 @@ import path from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 const bin=fileURLToPath(new URL('../bin/agent-policy.mjs',import.meta.url));
+// A PATH with only node: the folder of the real node can also hold a globally installed client, which detection would find.
+const nodeOnly=fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()),'apk-node-only-'));fs.symlinkSync(process.execPath,path.join(nodeOnly,'node'));test.after(()=>fs.rmSync(nodeOnly,{recursive:true,force:true}));
 function fixture(t) { const home=fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()),"native cli's "));t.after(()=>fs.rmSync(home,{recursive:true,force:true}));return home; }
-function cli(home,args,input,env={}) {return spawnSync(process.execPath,[bin,...args],{encoding:'utf8',input,env:{...process.env,HOME:home,USERPROFILE:home,CODEX_HOME:path.join(home,'.codex'),CLAUDE_CONFIG_DIR:path.join(home,'.claude'),KIMI_CODE_HOME:path.join(home,'.kimi-code'),AGENT_POLICY_HOME:path.join(home,'.agent-policy-kit'),AGENT_POLICY_APPLICATIONS_DIR:path.join(home,'Applications'),PATH:path.dirname(process.execPath),...env}});}
+function cli(home,args,input,env={}) {return spawnSync(process.execPath,[bin,...args],{encoding:'utf8',input,env:{...process.env,HOME:home,USERPROFILE:home,CODEX_HOME:path.join(home,'.codex'),CLAUDE_CONFIG_DIR:path.join(home,'.claude'),KIMI_CODE_HOME:path.join(home,'.kimi-code'),AGENT_POLICY_HOME:path.join(home,'.agent-policy-kit'),AGENT_POLICY_APPLICATIONS_DIR:path.join(home,'Applications'),PATH:nodeOnly,...env}});}
 test('CLI exposes configuration commands and no ongoing runtime entry points',t=>{
   const home=fixture(t),help=cli(home,['--help']);assert.equal(help.status,0);
   for(const command of ['setup','uninstall','doctor','instructions']) assert.match(help.stdout,new RegExp(`\\b${command}\\b`));
@@ -53,7 +55,7 @@ test('removed runtime commands reject before reading corrupt preferences or priv
 });
 
 const nativeHomes={chatgpt:['CODEX_HOME','.codex','codex-cli 0.165.0'],claude:['CLAUDE_CONFIG_DIR','.claude','2.1.312 (Claude Code)'],kimi:['KIMI_CODE_HOME','.kimi-code','kimi 2.4.0']};
-const provisionedKimi='[providers.fixture]\ntype = "kimi"\n[models."kimi-code/k3-256k"]\nprovider = "fixture"\nmodel = "k3-256k"\nmax_context_size = 1048576\nsupport_efforts = ["high"]\n[models."kimi-code/kimi-for-coding"]\nprovider = "fixture"\nmodel = "kimi-for-coding"\nmax_context_size = 262144\nsupport_efforts = ["low", "high"]\n';
+const provisionedKimi='[providers.fixture]\ntype = "kimi"\n[models."kimi-code/k3.1-pro"]\nprovider = "fixture"\nmodel = "k3.1-pro"\nmax_context_size = 1048576\nsupport_efforts = ["high"]\n[models."kimi-code/kimi-for-coding"]\nprovider = "fixture"\nmodel = "kimi-for-coding"\nmax_context_size = 262144\nsupport_efforts = ["low", "high"]\n';
 function nativeBinary(home,client) {
  const directory=path.join(home,'fixture-bin');fs.mkdirSync(directory,{recursive:true});fs.writeFileSync(path.join(directory,client==='chatgpt'?'codex':client),`#!${process.execPath}\nconsole.log(${JSON.stringify(nativeHomes[client][2])});\n`,{mode:0o700});return directory;
 }

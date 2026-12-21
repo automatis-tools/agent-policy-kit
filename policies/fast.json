@@ -58,12 +58,12 @@
     },
     "grok": {
       "code": {
-        "model": "grok-build-0.1",
-        "effort": null
+        "model": "grok-4.7",
+        "effort": "medium"
       },
       "light": {
-        "model": "grok-build-0.1",
-        "effort": null
+        "model": "grok-4.7",
+        "effort": "low"
       },
       "avoidModels": []
     }
