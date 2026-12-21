@@ -367,11 +367,11 @@ function kimiPrerequisite(native,preferences,selectedRoles=ROLE_IDS) {
   }
   return null;
 }
-// A detected client older than a selected model's documented minimum cannot run it. An unknown version is not a failure.
-function olderThanModels(client,selected,roleIds,clientVersion) {
+// A detected Claude Code older than a selected model's documented minimum cannot run it. An unknown version is not a failure.
+function olderThanModels(selected,roleIds,clientVersion) {
   const parts=value=>/^(\d+)\.(\d+)\.(\d+)/.exec(value??'')?.slice(1).map(Number)??null,current=parts(clientVersion);
   if(!current)return false;
-  const models=catalog.clients[client].models;
+  const models=catalog.clients.claude.models;
   return roleIds.some(role=>{
     const minimum=parts(models.find(model=>model.id===rolePreference(selected,role).model)?.minimumClientVersion);
     if(!minimum)return false;
@@ -411,7 +411,7 @@ export async function planInstall(options) {
     native=configJson(config.text);
     if(native.env!==undefined&&!object(native.env))fail('UNSUPPORTED_CONFIG');
     if(native.env?.CLAUDE_CODE_SUBAGENT_MODEL_FORCE==='1')return prerequisite(plan,'claude-force-model-conflict');
-    if(olderThanModels(plan.client,selected,roleIds,options.clientVersion))return prerequisite(plan,'claude-client-update-required');
+    if(olderThanModels(selected,roleIds,options.clientVersion))return prerequisite(plan,'claude-client-update-required');
   } else if(config) {
     native=parseToml(config.text??'');
     if(plan.client==='kimi') {
