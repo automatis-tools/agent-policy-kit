@@ -72,16 +72,17 @@ Standard uses stronger models for implementation, review, test creation and docu
 |---|---|---|---|---|---|
 | Coder | GPT-6.3 Astra · medium | Opus 5.6 · high | K3.1 Pro · high | Pro | Grok 4.7 |
 | Reviewer | GPT-6.2 Sol · high | Opus 5.6 · high | K3.1 Pro · high | Pro | Grok 4.7 |
-| Code explorer | GPT-6.2 Sol · medium | Opus 5.6 · medium | K3.1 Pro · high | Pro | Grok 4.7 |
-| Test writer | GPT-6.3 Astra · medium | Opus 5.6 · high | K3.1 Pro · high | Pro | Grok 4.7 |
-| Docs writer | GPT-6.2 Sol · medium | Opus 5.6 · medium | K3.1 Pro · high | Pro | Grok 4.7 |
+| Code explorer | GPT-6.2 Sol · medium | Sonnet 5.6 · medium | K3.1 Pro · high | Pro | Grok 4.7 |
+| Test writer | GPT-6.3 Astra · medium | Sonnet 5.6 · high | K3.1 Pro · high | Pro | Grok 4.7 |
+| Docs writer | GPT-6.2 Sol · medium | Sonnet 5.6 · medium | K3.1 Pro · high | Pro | Grok 4.7 |
 | Task runner | GPT-6.2 Sol · medium | Sonnet 5.6 · low | K2.8 Preview · high | Flash | Grok 4.7 · low |
 
-Top-tier uses the strongest models for implementation, review and tests. It uses limits fastest. It suits top plans with few parallel sessions.
+Top-tier uses the strongest models where they help most, first of all for writing and reviewing code. It uses limits fastest. It suits top plans with few parallel sessions.
 
 - ChatGPT runs GPT-6.3 Astra at medium for code and tests: 50.0 at $1.05 per task in the Coding Agent Index, against 47.5 at $0.76 for GPT-6.2 Sol at high. The Reviewer stays on Sol at high, which found 75.5% of the issues in the CodeRabbit review benchmark, against 74.6% for Astra at xhigh. Codex subagents without a named role copy the Coder, so they also run Astra at medium.
+- Claude uses Opus 5.6 where it helps most: writing and reviewing code. At high it scores 58.7 at $2.06 per task in the Coding Agent Index, and Sonnet 5.6 at high 53.6 at $1.00. In the CodeRabbit benchmark, Opus at high found 75.5% of the issues and Sonnet 70.3%. Sonnet 5.6 does the other work at a lower cost. That the split fits exploration and docs is a judgment: the index does not measure them separately.
 - Exploration and documentation run at medium in ChatGPT and Claude. Read-only discovery and writing do not need the edge-case checking that high is for.
-- In Claude, Kimi and Gemini, only the Task runner uses a lighter model. Sonnet 5.6 at low scores 48.5 at $0.51 per task.
+- In Kimi and Gemini, only the Task runner uses a lighter model. The Claude Task runner uses Sonnet 5.6 at low, which scores 48.5 at $0.51 per task.
 - Kimi keeps one effort per shared alias. K2.8 Preview has no medium level, so the Kimi Task runner uses high.
 - Kimi's Standard and Top-tier differ only in exploration and the Task runner.
 - Gemini has one top tier, Pro. Gemini's Standard and Top-tier differ only in exploration, docs and the Task runner.
@@ -96,7 +97,7 @@ The switch gives the top choice of the assistant to the Coder, Reviewer and Test
 | Assistant | Top choice | Roles |
 |---|---|---|
 | ChatGPT | GPT-6.3 Astra · high | Coder and Test writer. The Reviewer stays on GPT-6.2 Sol · high. |
-| Claude | Opus 5.6 · xhigh | Coder, Reviewer and Test writer |
+| Claude | Opus 5.6 · xhigh | Coder and Reviewer. The Test writer stays on Sonnet 5.6 · high. |
 | Kimi | K3.1 Pro · max | Every role on the K3.1 Pro alias: Coder, Reviewer, Test writer, Code explorer and Docs writer |
 
 Gemini and Grok have no top choice.

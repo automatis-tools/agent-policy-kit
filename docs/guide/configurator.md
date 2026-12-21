@@ -78,9 +78,9 @@ For Kimi, roles that use the same model alias share one effort. A change to one 
 
 ### Use the top models switch
 
-The top models switch is shown in Top-tier mode for assistants that have a top model. Its label names each model and effort. When you edit one assistant, the label is `Use <model · effort> for code, review and tests`. In the **All** view, it is `Use top models (…) for code, review and tests` and lists the top model of each assistant.
+The top models switch is shown in Top-tier mode for assistants that have a top model. Its label names each model and effort. When you edit one assistant, the label names the work that changes, for example `Use Opus 5.6 · xhigh for code and review`. In the **All** view, it is `Use top models: …` and lists the top model of each assistant.
 
-- Turn the switch on to use the top model for the Coder, Reviewer and Test writer roles. For ChatGPT it changes only the Coder and the Test writer.
+- Turn the switch on to use the top model for the Coder, Reviewer and Test writer roles. For ChatGPT it changes only the Coder and the Test writer. For Claude it changes only the Coder and the Reviewer.
 - For Kimi the switch raises the effort of a shared alias, so every role on that alias gets the same effort.
 - Turn the switch off to go back to the Top-tier values.
 

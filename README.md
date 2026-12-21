@@ -25,7 +25,7 @@ Standard, the default mode, gives the Coder these models:
 |---|---|---|---|---|
 | GPT-6.2 Sol · medium | Sonnet 5.6 · medium | K3.1 Pro · high | Pro | Grok 4.7 |
 
-Lighter roles get lighter models or a lower effort. Top-tier uses GPT-6.3 Astra and Opus 5.6 for code. [Presets](docs/reference/presets.md) lists every role and the reasons.
+Lighter roles get lighter models or a lower effort. Top-tier uses GPT-6.3 Astra and Opus 5.6 for code, and GPT-6.2 Sol and Sonnet 5.6 for part of the other work. [Presets](docs/reference/presets.md) lists every role and the reasons.
 
 If you set up Grok or Kimi with an earlier release, run the setup again. xAI ended Grok Build 0.1, and Kimi is retiring K3. The [release notes](CHANGELOG.md) list all changes.
 

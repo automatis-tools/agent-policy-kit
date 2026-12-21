@@ -37,16 +37,18 @@ An installed configuration does not change until you run setup again.
 | Top-tier | ChatGPT | Coder, Test writer | GPT-6.1 Sol · high | GPT-6.3 Astra · medium |
 | Top-tier | ChatGPT | Reviewer | GPT-6.1 Sol · high | GPT-6.2 Sol · high |
 | Top-tier | ChatGPT | Code explorer, Docs writer, Task runner | GPT-6.1 Sol · medium | GPT-6.2 Sol · medium |
-| Top-tier | Claude | Coder, Reviewer, Test writer | Opus 5.5 · high | Opus 5.6 · high |
-| Top-tier | Claude | Code explorer, Docs writer | Opus 5.5 · medium | Opus 5.6 · medium |
+| Top-tier | Claude | Coder, Reviewer | Opus 5.5 · high | Opus 5.6 · high |
+| Top-tier | Claude | Test writer | Opus 5.5 · high | Sonnet 5.6 · high |
+| Top-tier | Claude | Code explorer, Docs writer | Opus 5.5 · medium | Sonnet 5.6 · medium |
 | Top-tier | Claude | Task runner | Sonnet 5.5 · medium | Sonnet 5.6 · low |
 | Top-tier | Kimi | Every role except the Task runner | K3 · high | K3.1 Pro · high |
 | Top-tier | Grok | Task runner | Grok Build 0.1 | Grok 4.7 · low |
 | Top models switch | ChatGPT | Coder, Test writer | GPT-6 Astra · high | GPT-6.3 Astra · high |
-| Top models switch | Claude | Coder, Reviewer, Test writer | Opus 5.5 · xhigh | Opus 5.6 · xhigh |
+| Top models switch | Claude | Coder, Reviewer | Opus 5.5 · xhigh | Opus 5.6 · xhigh |
 | Top models switch | Kimi | Every role on the K3.1 Pro alias | K3.1 Pro · high | K3.1 Pro · max |
 
-- With the switch on, the ChatGPT Reviewer now stays on GPT-6.2 Sol at high.
+- Top-tier for Claude now mixes two models: Opus 5.6 writes and reviews code, and Sonnet 5.6 does the other work.
+- With the switch on, the ChatGPT Reviewer now stays on GPT-6.2 Sol at high, and the Claude Test writer on Sonnet 5.6 at high.
 - Subagents without a named role copy the Coder. In Claude Standard they now run Sonnet 5.6 at medium, and in ChatGPT Top-tier GPT-6.3 Astra at medium.
 - Parallel limits, role files and role instructions did not change.
 

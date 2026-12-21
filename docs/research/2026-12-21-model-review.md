@@ -109,8 +109,9 @@ The owner approved these changes on 2026-12-21. They change 46 of 99 cells.
 | Standard | Claude | Coder | Sonnet 5.5 · high | Sonnet 5.6 · medium | Medium costs a third less than high for 3.4 points. Anthropic suggests medium as the start. | Medium |
 | Standard | Claude | Reviewer, Test writer | Sonnet 5.5 · high | Sonnet 5.6 · high | High is the level for work where verification matters. | Medium |
 | Standard | Claude | Docs writer | Sonnet 5.5 · medium | Sonnet 5.6 · medium | Same price, better results | High |
-| Top-tier | Claude | Coder, Reviewer, Test writer | Opus 5.5 · high | Opus 5.6 · high | Same price. Best review recall of the measured levels. | High |
-| Top-tier | Claude | Code explorer, Docs writer | Opus 5.5 · medium | Opus 5.6 · medium | Same price, better results | High |
+| Top-tier | Claude | Coder, Reviewer | Opus 5.5 · high | Opus 5.6 · high | Same price. Index 58.7 against 53.6 for Sonnet 5.6 at high. Review recall 75.5% against 70.3%. | High |
+| Top-tier | Claude | Test writer | Opus 5.5 · high | Sonnet 5.6 · high | Half the cost per task of Opus 5.6 at high, for 5.1 index points less | Medium |
+| Top-tier | Claude | Code explorer, Docs writer | Opus 5.5 · medium | Sonnet 5.6 · medium | Index 50.2 at $0.66 against 57.6 at $1.64 for Opus 5.6. The index does not measure exploration or writing. | Medium |
 | Top-tier | Claude | Task runner | Sonnet 5.5 · medium | Sonnet 5.6 · low | Index 48.5 at $0.51 against 29.5 at $0.63 | High |
 | Top models switch | Claude | 3 cells | Opus 5.5 · xhigh | Opus 5.6 · xhigh | Ahead of Fable 5.2 at a fifth of the cost per task | High |
 | Standard | ChatGPT | Coder | GPT-6.1 Sol · medium | GPT-6.2 Sol · medium | OpenAI's current guidance at the same credits | Medium |
@@ -122,7 +123,7 @@ The owner approved these changes on 2026-12-21. They change 46 of 99 cells.
 
 ### Effects of the top models switch
 
-- The configurator applies a top choice only to code roles that have no Top-tier value of their own. The ChatGPT Reviewer now has one, so it stays on GPT-6.2 Sol at high when the switch is on. This agrees with the review recall above.
+- The configurator applies a top choice only to code roles that have no Top-tier value of their own. The ChatGPT Reviewer now has one, so it stays on GPT-6.2 Sol at high when the switch is on. This agrees with the review recall above. The Claude Test writer also has one, so it stays on Sonnet 5.6 at high.
 - Kimi has one effort for each alias. With the switch on, all roles on `kimi-code/k3.1-pro` must run at max, also the Code explorer and the Docs writer. A configurator that raises only the code roles would make preferences that APK refuses. The website must handle this before it uses 0.7.0.
 
 ### Cells left unchanged on purpose

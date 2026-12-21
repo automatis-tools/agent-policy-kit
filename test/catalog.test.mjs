@@ -60,12 +60,12 @@ test('presets name how much of the plan subagents use and top models stay an exp
  // Native default subagent settings copy the Coder choice, so no slider position may silently select a top choice.
  for(const id of ['fast','balanced','quality'])for(const [client,config] of Object.entries(presetPreferences(id).clients))for(const role of Object.keys(ROLES))assert.notDeepEqual(rolePreference(config,role),top[client]??null,`${id} ${client} ${role}`);
  const quality=presetPreferences('quality').clients;
- for(const [client,model] of [['claude','claude-opus-5-6'],['kimi','kimi-code/k3.1-pro']])
-  for(const role of ['worker','reviewer','tester'])assert.deepEqual(rolePreference(quality[client],role),{model,effort:'high'},`${client} ${role}`);
- // The switch replaces code roles without a role choice of their own. The ChatGPT Reviewer has one, so it stays on Sol.
+ for(const [client,model,roles] of [['claude','claude-opus-5-6',['worker','reviewer']],['kimi','kimi-code/k3.1-pro',['worker','reviewer','tester']]])
+  for(const role of roles)assert.deepEqual(rolePreference(quality[client],role),{model,effort:'high'},`${client} ${role}`);
+ // The switch replaces code roles without a role choice of their own. The ChatGPT Reviewer and the Claude Test writer have one, so they keep it.
  for(const role of ['worker','tester'])assert.deepEqual(rolePreference(quality.chatgpt,role),{model:'gpt-6.3-astra',effort:'medium'},role);
  assert.deepEqual(rolePreference(quality.chatgpt,'reviewer'),{model:'gpt-6.2-sol',effort:'high'});
- for(const [client,own] of [['chatgpt',['reviewer']],['claude',[]],['kimi',[]]])assert.deepEqual(Object.keys(quality[client].roles).filter(role=>ROLES[role]==='code'),own,client);
+ for(const [client,own] of [['chatgpt',['reviewer']],['claude',['tester']],['kimi',[]]])assert.deepEqual(Object.keys(quality[client].roles).filter(role=>ROLES[role]==='code'),own,client);
 });
 
 test('the Kimi top choice needs one effort for every role that shares its alias',()=>{
@@ -158,6 +158,12 @@ test('docs preset tables match the preset data in every cell',()=>{
   }
   assert.equal(rows,6,preset.label);
  }
+});
+
+test('Top-tier Claude keeps Opus 5.6 for writing and reviewing code and uses Sonnet 5.6 for the other roles',()=>{
+ const claude=presetPreferences('quality').clients.claude,opus=effort=>({model:'claude-opus-5-6',effort}),sonnet=effort=>({model:'claude-sonnet-5-6',effort});
+ const expected={worker:opus('high'),reviewer:opus('high'),explorer:sonnet('medium'),tester:sonnet('high'),writer:sonnet('medium'),routine:sonnet('low')};
+ for(const [role,choice]of Object.entries(expected))assert.deepEqual(rolePreference(claude,role),choice,role);
 });
 
 test('Standard Claude Coder runs Sonnet 5.6 at medium while review and tests keep high',()=>{
