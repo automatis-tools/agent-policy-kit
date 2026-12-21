@@ -96,6 +96,7 @@ Resolve a prerequisite only in a way that preserves the main behavior:
 
 - Kimi needs provisioned aliases, provider metadata and supported efforts. Do not invent them. Do not change the main thinking setting to install a helper.
 - If a selected Kimi alias also serves the main model, a changed effort default returns `kimi-main-effort-conflict`. Use a separate compatible alias, or prepare a native variant that keeps the main behavior.
+- `claude-client-update-required` means that the installed Claude Code is too old for a selected model. The owner can update Claude Code or choose an older model.
 - `claude-force-model-conflict` means that the Claude settings force one subagent model. It needs an explicit decision about that native setting from the owner.
 
 More: [commands](docs/guide/commands.md), [assistants](docs/reference/assistants.md).

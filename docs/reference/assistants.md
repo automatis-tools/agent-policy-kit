@@ -110,7 +110,7 @@ These rules apply to all assistants except Gemini:
 
 - If `env.CLAUDE_CODE_SUBAGENT_MODEL_FORCE` is `1`, setup returns `claude-force-model-conflict`. That setting forces one model for all subagents, so the role models cannot apply. Change the native setting first.
 - Claude Code 2.1.316 or later reads `CLAUDE_CODE_SUBAGENT_EFFORT`. Earlier versions ignore it.
-- Opus 5.6 and Sonnet 5.6, which Standard and Top-tier use, need Claude Code 2.1.354 or later. On Enterprise, the organization must allow Opus 5.6. Zero data retention can also restrict it. APK does not check the version or the access.
+- Opus 5.6 and Sonnet 5.6, which Standard and Top-tier use, need Claude Code 2.1.354 or later. If setup detects an earlier version, it returns `claude-client-update-required` and changes nothing for Claude. Update Claude Code, then run setup again. On Enterprise, the organization must allow Opus 5.6. Zero data retention can also restrict it. APK does not check the access.
 
 #### Auto-compact window
 

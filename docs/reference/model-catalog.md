@@ -47,6 +47,7 @@ Some entries have optional fields:
 | `bundledDefaultEffort` | The default in the catalog that is bundled with the Codex CLI, where the signed-in server catalog differs. |
 | `delegationModes` | Execution modes such as `ultra`. These are not effort levels. |
 | `nativeSource` | A second source for the native behavior. |
+| `minimumClientVersion` | The earliest native client version that runs the model. Setup stops with a prerequisite when it detects an earlier Claude Code. |
 | `effortResolution` | How an alias or `inherit` resolves effort. |
 | `lifecycle` | Status (`active`, `deprecated` or `retired`), a retirement date (`retirementDate`) or earliest retirement date (`earliestRetirement`), the scope and the source. Optional: the deprecation date (`deprecationDate`), the recommended replacement ID (`replacement`), a `note`, and `partners`, a list of partner platforms that set their own schedule. Each partner entry has `platform`, `source` and, where announced, the partner's own `status`, `earliestRetirement` or `endOfLife`, or a `note`. |
 | `upstreamModelId`, `thinkingRequired`, `planRequirement` | Kimi: the upstream model, whether thinking must be on, and the plan that the model needs. |

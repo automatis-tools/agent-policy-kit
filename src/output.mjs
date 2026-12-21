@@ -24,6 +24,7 @@ const REASONS={
  'kimi-provisioned-models-required':'Required model aliases are missing',
  'native-home-override-unsupported':'The active client profile uses a nonstandard location',
  'client-not-selected':'This tool is not selected in the configuration',
+ 'claude-client-update-required':'Update Claude Code: this version is too old for a selected model',
  'claude-force-model-conflict':'A forced model conflicts with the selected roles',
  'kimi-supported-effort-required':'A selected alias does not declare the required effort support',
  'kimi-main-effort-conflict':'The requested effort would change the main model defaults',

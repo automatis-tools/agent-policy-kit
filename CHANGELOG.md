@@ -63,7 +63,7 @@ The catalog date is 2026-12-21. Its sources are the official documents that each
 
 ### Native client requirements
 
-- Claude: Opus 5.6 and Sonnet 5.6 need Claude Code 2.1.354 or later. On Enterprise, the organization must allow Opus 5.6. Zero data retention can also restrict it.
+- Claude: Opus 5.6 and Sonnet 5.6 need Claude Code 2.1.354 or later. If the detected version is earlier, setup stops for Claude with `claude-client-update-required` and changes nothing. On Enterprise, the organization must allow Opus 5.6. Zero data retention can also restrict it.
 - ChatGPT: the bundled catalog of Codex CLI 0.179.0 lists the new models. OpenAI rolls out GPT-6.3 Astra in stages to paid plans.
 - Kimi: K3.1 Pro needs the Plus (Moderato) plan or higher, a provisioned `kimi-code/k3.1-pro` alias and thinking mode. If thinking is off, setup stops for Kimi with `kimi-thinking-disabled` and changes nothing.
 - Checked clients: Codex CLI 0.179.0, Claude Code 2.1.354, Kimi Code 2.9.0, Antigravity CLI 1.6.1 and Grok Build 1.0.104.

@@ -372,6 +372,7 @@ These codes appear in the result of one assistant. `setup` and `uninstall` then 
 | `SETUP_FAILED` | Another `setup` failure. `uninstall` reports another failure as `OPERATION_FAILED`. |
 | `native-home-override-unsupported` | The assistant uses a native folder that is not standard. `doctor` reports it as `NATIVE_HOME_OVERRIDE_UNSUPPORTED`. |
 | `client-not-selected` | `--client` names an assistant that the preferences do not include. |
+| `claude-client-update-required` | The installed Claude Code is too old for a selected model. Update it, then run setup again. |
 | `claude-force-model-conflict` | Claude Code forces one subagent model. |
 | `kimi-provisioned-models-required` and other `kimi-*` codes | Kimi needs model aliases or effort support that are not configured. |
 

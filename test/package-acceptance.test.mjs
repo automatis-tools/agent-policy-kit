@@ -76,7 +76,7 @@ test('packed configurator produces independent native files that survive npm and
 
   // Identity + native-file consumer fixtures, never actual vendor/model execution.
   const nativeBin=path.join(consumer,'native-bin');fs.mkdirSync(nativeBin);
-  const identities={chatgpt:['codex-cli 0.165.0','Usage: codex'],claude:['2.1.312 (Claude Code)','Usage: claude'],
+  const identities={chatgpt:['codex-cli 0.165.0','Usage: codex'],claude:['2.1.354 (Claude Code)','Usage: claude'],
     kimi:['2.4.0','Usage: kimi\nKimi Code CLI\nhttps://moonshotai.github.io/kimi-code/'],
     gemini:['1.4.10','Usage of agy:\n--agent --model --effort\nAvailable subcommands: agent models plugin'],
     grok:['grok 1.0.70 (0123456789ab 2026-10-30) [stable]','Usage: grok']};

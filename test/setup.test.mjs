@@ -40,7 +40,7 @@ test('plan-only detects a genuine subset and creates no configuration or state',
 
 test('apply replans each detected client against shared state and remains idempotent',async t=>{
   const f = await fixture(t);
-  await binary(f,'codex','codex-cli 0.165.0'); await binary(f,'claude','2.1.312 (Claude Code)');
+  await binary(f,'codex','codex-cli 0.165.0'); await binary(f,'claude','2.1.354 (Claude Code)');
   const result = await setupDetected({...f,apply:true});
   assert.equal(result.status,'configured'); assert.equal(result.exitCode,0);
   assert.ok(result.results.filter(r=>r.status === 'configured').length === 2);
@@ -48,9 +48,21 @@ test('apply replans each detected client against shared state and remains idempo
   assert.equal((await setupDetected({...f,apply:true})).status,'configured');
 });
 
+test('a Claude Code version below the minimum of a selected model stops only Claude with zero writes',async t=>{
+  for(const [version,expected]of [['2.1.353','prerequisite'],['2.0.999','prerequisite'],['2.1.354','configured'],['2.2.0','configured']]) {
+    const f=await fixture(t);await binary(f,'codex','codex-cli 0.165.0');await binary(f,'claude',`${version} (Claude Code)`);
+    const result=await setupDetected({...f,apply:true}),claude=result.results.find(r=>r.client==='claude');
+    assert.equal(claude.status,expected,version);assert.equal(result.results.find(r=>r.client==='chatgpt').status,'configured',version);
+    if(expected==='prerequisite') {
+      assert.ok(result.requiredActions.some(a=>a.client==='claude'&&a.code==='claude-client-update-required'),version);
+      await assert.rejects(fs.stat(path.join(f.home,'.claude')),{code:'ENOENT'});
+    }
+  }
+});
+
 test('an independent client failure preserves successful configuration and reports partial safely',async t=>{
   const f = await fixture(t);
-  await binary(f,'codex','codex-cli 0.165.0'); await binary(f,'claude','2.1.312 (Claude Code)');
+  await binary(f,'codex','codex-cli 0.165.0'); await binary(f,'claude','2.1.354 (Claude Code)');
   await fs.mkdir(path.join(f.home,'.claude'));
   await fs.writeFile(path.join(f.home,'.claude/settings.json'),'{ SECRET');
   const result = await setupDetected({...f,apply:true});
@@ -109,17 +121,17 @@ test('a per-client prerequisite preserves successful configuration of another cl
 });
 
 test('an unsupported active native home preserves independently supported clients',async t=>{
- const f=await fixture(t);await binary(f,'codex','codex-cli 0.165.0');await binary(f,'claude','2.1.312 (Claude Code)');const active=path.join(f.root,'active-claude');await fs.mkdir(active);const sentinel=path.join(active,'settings.json');await fs.writeFile(sentinel,'PRIVATE_ACTIVE');const result=await setupDetected({...f,env:{...f.env,CLAUDE_CONFIG_DIR:active},apply:true});assert.equal(result.status,'partial');assert.equal(result.results.find(r=>r.client==='claude').status,'prerequisite');assert.equal(result.results.find(r=>r.client==='chatgpt').status,'configured');await assert.rejects(fs.stat(path.join(f.home,'.claude')),{code:'ENOENT'});assert.equal(await fs.readFile(sentinel,'utf8'),'PRIVATE_ACTIVE');assert.ok(!JSON.stringify(result).includes(active));
+ const f=await fixture(t);await binary(f,'codex','codex-cli 0.165.0');await binary(f,'claude','2.1.354 (Claude Code)');const active=path.join(f.root,'active-claude');await fs.mkdir(active);const sentinel=path.join(active,'settings.json');await fs.writeFile(sentinel,'PRIVATE_ACTIVE');const result=await setupDetected({...f,env:{...f.env,CLAUDE_CONFIG_DIR:active},apply:true});assert.equal(result.status,'partial');assert.equal(result.results.find(r=>r.client==='claude').status,'prerequisite');assert.equal(result.results.find(r=>r.client==='chatgpt').status,'configured');await assert.rejects(fs.stat(path.join(f.home,'.claude')),{code:'ENOENT'});assert.equal(await fs.readFile(sentinel,'utf8'),'PRIVATE_ACTIVE');assert.ok(!JSON.stringify(result).includes(active));
 });
 
 test('unselected installed tools are untouched while eligible selected tools configure',async t=>{
- const f=await fixture(t);await binary(f,'codex','codex-cli 0.165.0');await binary(f,'claude','2.1.312 (Claude Code)');await fs.mkdir(path.join(f.home,'.claude'));const target=path.join(f.home,'.claude/settings.json');await fs.writeFile(target,'PRIVATE_UNSELECTED_SENTINEL');const result=await setupDetected({...f,enabledClients:['chatgpt'],apply:true});assert.equal(result.status,'configured');assert.equal(result.results.find(r=>r.client==='chatgpt').status,'configured');assert.equal(result.results.find(r=>r.client==='claude').status,'not_selected');assert.equal(await fs.readFile(target,'utf8'),'PRIVATE_UNSELECTED_SENTINEL');await assert.rejects(fs.stat(path.join(f.home,'.claude/agents')),{code:'ENOENT'});await assert.rejects(fs.stat(path.join(f.stateDir,'installations/claude.json')),{code:'ENOENT'});
+ const f=await fixture(t);await binary(f,'codex','codex-cli 0.165.0');await binary(f,'claude','2.1.354 (Claude Code)');await fs.mkdir(path.join(f.home,'.claude'));const target=path.join(f.home,'.claude/settings.json');await fs.writeFile(target,'PRIVATE_UNSELECTED_SENTINEL');const result=await setupDetected({...f,enabledClients:['chatgpt'],apply:true});assert.equal(result.status,'configured');assert.equal(result.results.find(r=>r.client==='chatgpt').status,'configured');assert.equal(result.results.find(r=>r.client==='claude').status,'not_selected');assert.equal(await fs.readFile(target,'utf8'),'PRIVATE_UNSELECTED_SENTINEL');await assert.rejects(fs.stat(path.join(f.home,'.claude/agents')),{code:'ENOENT'});await assert.rejects(fs.stat(path.join(f.stateDir,'installations/claude.json')),{code:'ENOENT'});
 });
 test('only eligible selected detections count toward no_clients',async t=>{
  const f=await fixture(t);await binary(f,'codex','codex-cli 0.165.0');const result=await setupDetected({...f,enabledClients:['claude'],apply:true});assert.equal(result.status,'no_clients');assert.equal(result.exitCode,3);assert.equal(result.results.find(r=>r.client==='chatgpt').status,'not_selected');await assert.rejects(fs.stat(f.stateDir),{code:'ENOENT'});
 });
 test('explicit client excluded from desired preferences returns a zero-write selection prerequisite',async t=>{
- const f=await fixture(t);await binary(f,'codex','codex-cli 0.165.0');await binary(f,'claude','2.1.312 (Claude Code)');const result=await setupDetected({...f,client:'chatgpt',enabledClients:['claude'],apply:true});assert.equal(result.status,'partial');assert.equal(result.exitCode,3);assert.equal(result.results.length,1);assert.equal(result.results[0].status,'prerequisite');assert.ok(result.requiredActions.some(a=>a.code==='client-not-selected'));await assert.rejects(fs.stat(f.stateDir),{code:'ENOENT'});await assert.rejects(fs.stat(path.join(f.home,'.codex')),{code:'ENOENT'});await assert.rejects(fs.stat(path.join(f.home,'.claude')),{code:'ENOENT'});
+ const f=await fixture(t);await binary(f,'codex','codex-cli 0.165.0');await binary(f,'claude','2.1.354 (Claude Code)');const result=await setupDetected({...f,client:'chatgpt',enabledClients:['claude'],apply:true});assert.equal(result.status,'partial');assert.equal(result.exitCode,3);assert.equal(result.results.length,1);assert.equal(result.results[0].status,'prerequisite');assert.ok(result.requiredActions.some(a=>a.code==='client-not-selected'));await assert.rejects(fs.stat(f.stateDir),{code:'ENOENT'});await assert.rejects(fs.stat(path.join(f.home,'.codex')),{code:'ENOENT'});await assert.rejects(fs.stat(path.join(f.home,'.claude')),{code:'ENOENT'});
 });
 
 test('setup forwards preset labels and reports actual provenance across explicit replacement',async t=>{

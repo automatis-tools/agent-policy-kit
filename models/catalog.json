@@ -455,7 +455,8 @@
           ],
           "defaultEffort": "medium",
           "source": "https://code.claude.com/docs/en/model-config",
-          "kind": "model"
+          "kind": "model",
+          "minimumClientVersion": "2.1.321"
         },
         {
           "id": "claude-opus-5-6",
@@ -469,7 +470,8 @@
           ],
           "defaultEffort": "medium",
           "source": "https://code.claude.com/docs/en/model-config",
-          "kind": "model"
+          "kind": "model",
+          "minimumClientVersion": "2.1.354"
         },
         {
           "id": "claude-sonnet-5-6",
@@ -483,7 +485,8 @@
           ],
           "defaultEffort": "medium",
           "source": "https://code.claude.com/docs/en/model-config",
-          "kind": "model"
+          "kind": "model",
+          "minimumClientVersion": "2.1.354"
         },
         {
           "id": "claude-fable-5-1",
@@ -497,7 +500,8 @@
           ],
           "defaultEffort": "high",
           "source": "https://code.claude.com/docs/en/model-config",
-          "kind": "model"
+          "kind": "model",
+          "minimumClientVersion": "2.1.257"
         },
         {
           "id": "claude-opus-5-5",

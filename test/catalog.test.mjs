@@ -139,7 +139,7 @@ test('no preset or top choice selects a retired or deprecated model',()=>{
 test('docs preset tables match the preset data in every cell',()=>{
  const doc=fs.readFileSync(new URL('../docs/reference/presets.md',import.meta.url),'utf8').split('\n'),catalog=modelCatalog().clients;
  const roleIds={'Coder':'worker','Reviewer':'reviewer','Code explorer':'explorer','Test writer':'tester','Docs writer':'writer','Task runner':'routine'};
- const norm=value=>value.replace(/GPT-6(?:\.\d)? /,'').replace(/\s+/g,' ').trim();
+ const clean=value=>value.replace(/\s+/g,' ').trim(),brief=value=>value.replace(/^GPT-\d+(?:\.\d+)? /,'');
  for(const preset of PRESETS){
   const start=doc.indexOf('### '+preset.label),preferences=presetPreferences(preset.id);assert.ok(start>0,preset.label);
   const header=doc.slice(start).find(line=>line.startsWith('| Role |')).split('|').slice(2,-1).map(title=>title.trim());
@@ -151,7 +151,9 @@ test('docs preset tables match the preset data in every cell',()=>{
    const match=line.match(/^\| (Coder|Reviewer|Code explorer|Test writer|Docs writer|Task runner) \|(.*)\|$/);if(!match)continue;rows++;
    match[2].split('|').map(cell=>cell.trim()).forEach((cell,index)=>{
     const client=clients[index],choice=rolePreference(preferences.clients[client],roleIds[match[1]]),label=catalog[client].models.find(model=>model.id===choice.model).label;
-    assert.equal(norm(cell),norm(label+(choice.effort?' · '+choice.effort:'')),`${preset.label} ${match[1]} ${client}`);
+    // A cell can leave out the GPT version, but a version that it names must be the version of the preset.
+    const expected=clean(label+(choice.effort?' · '+choice.effort:''));
+    assert.equal(clean(cell),/^GPT-/.test(clean(cell))?expected:brief(expected),`${preset.label} ${match[1]} ${client}`);
    });
   }
   assert.equal(rows,6,preset.label);
