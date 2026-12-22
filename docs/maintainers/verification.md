@@ -14,6 +14,23 @@ A configuration check does not prove native loading. Native loading does not pro
 
 Each record names the platform and the date. Browser evidence, temporary homes, raw configuration fixtures and logs stay outside Git and npm.
 
+## 0.7.0
+
+macOS arm64, 2026-12-21.
+
+| Layer | Evidence |
+|---|---|
+| Full Node 26.5.1 suite | PASS: 321/321, including the packed-package tests |
+| Hosted CI | PASS on b262eb2, the head of the preparation pull request: macOS Node 22.13.0 and Ubuntu Node 24 suites and lint |
+| Published 0.6.0 to 0.7.0 | PASS in isolated homes with the npm 0.6.0 package and the 0.7.0 tarball, Standard and Top-tier presets. ChatGPT, Claude, Gemini and Grok upgrade to 0.7.0, move back to 0.6.0, upgrade again in place and uninstall. `doctor` reports release 0.7.0 as `verified`. After the uninstall, the Claude `settings.json` has its original values. Kimi NOT CHECKED with a provisioned model pool: both versions return a prerequisite in an empty home |
+| Written values | PASS for ChatGPT and Claude: the role files have the models and efforts of the Standard and Top-tier tables |
+| Clients detected in this check | Codex CLI 0.179.0, Claude Code 2.1.354, Kimi Code 2.9.0, Antigravity CLI 1.6.1 and Grok Build 1.0.104 |
+| Older Claude Code | PASS in unit tests: a detected version before 2.1.354 returns `claude-client-update-required` and no file changes |
+| Native ChatGPT, Claude, Kimi, Gemini and Grok loading and provider execution | NOT CHECKED for 0.7.0. No live model tasks were used as configuration proof |
+| Windows | NOT CHECKED |
+| npm packaging | PASS: `npm pack --dry-run` lists 50 files. No private evidence or configuration |
+| Model catalog | Reviewed on 2026-12-21; see the [model review](../research/2026-12-21-model-review.md). Configuration tests do not establish account access or model quality |
+
 ## 0.6.0
 
 macOS arm64, 2026-11-09.
