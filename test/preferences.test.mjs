@@ -33,7 +33,8 @@ test('grok preferences accept any model identifier and only the catalog efforts 
   assert.equal(validatePolicy(p).clients.grok.light.model,'grok-4.5');
   p.clients.grok.code.effort='xhigh';assert.equal(validatePolicy(p).clients.grok.code.effort,'xhigh');
   p.clients.grok.code.effort='max';assert.throws(()=>validatePolicy(p));
-  p.clients.grok.code.effort=null;p.clients.grok.light.effort='high';assert.throws(()=>validatePolicy(p));
+  p.clients.grok.code.effort=null;p.clients.grok.light.effort='high';assert.equal(validatePolicy(p).clients.grok.light.effort,'high');
+  p.clients.grok.light.effort='max';assert.throws(()=>validatePolicy(p));
   p.clients.grok.light={model:'grok-custom',effort:'max'};assert.equal(validatePolicy(p).clients.grok.light.effort,'max');
   p.clients.grok.light={model:'grok-custom',effort:'none'};assert.throws(()=>validatePolicy(p));
   p.clients.grok.light={model:'grok-4.5',effort:null};

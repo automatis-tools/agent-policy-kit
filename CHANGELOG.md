@@ -2,6 +2,80 @@
 
 Each npm version is one configuration release: its presets, native role definitions, instructions and command contract. The web configurator is maintained separately on getacc.dev. Published versions are not rewritten. Applying another release is explicit; package installation alone changes no settings.
 
+## 0.7.0 — Unreleased
+
+### Why this release
+
+Two models that the presets used are gone or leaving, and new models change which choice fits each role:
+
+- xAI ended Grok Build 0.1 on 2026-11-19. The Light, Standard and Top-tier presets used it for Grok.
+- Kimi is retiring K3 and K3 256K from the Kimi Code Plan. The Standard and Top-tier presets used them.
+- Anthropic released Opus 5.6 and Sonnet 5.6. OpenAI released GPT-6.2 Sol and GPT-6.3 Astra.
+
+### Who should update
+
+- Everyone who set up Grok with 0.6.0 or earlier. The roles on `grok-build-0.1` name a model that xAI no longer serves.
+- Everyone who set up Kimi in Standard or Top-tier. The roles on `k3` and `k3-256k` name models that Kimi is retiring.
+- ChatGPT and Claude users in Standard or Top-tier who want the new models.
+- Gemini presets did not change. The Light presets of ChatGPT, Claude and Kimi did not change either.
+
+An installed configuration does not change until you run setup again.
+
+### Presets
+
+| Preset | Assistant | Roles | 0.6.0 | 0.7.0 |
+|---|---|---|---|---|
+| Light | Grok | Coder, Reviewer, Test writer | Grok Build 0.1 | Grok 4.7 · medium |
+| Light | Grok | Code explorer, Docs writer, Task runner | Grok Build 0.1 | Grok 4.7 · low |
+| Standard | ChatGPT | Coder | GPT-6.1 Sol · medium | GPT-6.2 Sol · medium |
+| Standard | ChatGPT | Reviewer, Test writer | GPT-6.1 Sol · high | GPT-6.2 Sol · high |
+| Standard | Claude | Coder, Reviewer, Test writer | Sonnet 5.5 · high | Sonnet 5.6 · high |
+| Standard | Claude | Docs writer | Sonnet 5.5 · medium | Sonnet 5.6 · medium |
+| Standard | Kimi | Coder, Reviewer, Test writer, Docs writer | K3 256K · high | K3.1 Pro · high |
+| Standard | Grok | Code explorer, Task runner | Grok Build 0.1 | Grok 4.7 · low |
+| Top-tier | ChatGPT | Coder, Test writer | GPT-6.1 Sol · high | GPT-6.3 Astra · medium |
+| Top-tier | ChatGPT | Reviewer | GPT-6.1 Sol · high | GPT-6.2 Sol · high |
+| Top-tier | ChatGPT | Code explorer, Docs writer, Task runner | GPT-6.1 Sol · medium | GPT-6.2 Sol · medium |
+| Top-tier | Claude | Coder, Reviewer | Opus 5.5 · high | Opus 5.6 · high |
+| Top-tier | Claude | Test writer | Opus 5.5 · high | Sonnet 5.6 · high |
+| Top-tier | Claude | Code explorer | Opus 5.5 · medium | Opus 5.6 · low |
+| Top-tier | Claude | Docs writer | Opus 5.5 · medium | Sonnet 5.6 · medium |
+| Top-tier | Claude | Task runner | Sonnet 5.5 · medium | Sonnet 5.6 · low |
+| Top-tier | Kimi | Every role except the Task runner | K3 · high | K3.1 Pro · high |
+| Top-tier | Grok | Task runner | Grok Build 0.1 | Grok 4.7 · low |
+| Top models switch | ChatGPT | Coder, Test writer | GPT-6 Astra · high | GPT-6.3 Astra · high |
+| Top models switch | Claude | Coder, Reviewer | Opus 5.5 · xhigh | Opus 5.6 · xhigh |
+| Top models switch | Kimi | Every role on the K3.1 Pro alias | K3.1 Pro · high | K3.1 Pro · max |
+
+- Top-tier for Claude now mixes two models: Opus 5.6 writes, reviews and explores code, and Sonnet 5.6 writes tests and docs and runs routine tasks.
+- With the switch on, the ChatGPT Reviewer now stays on GPT-6.2 Sol at high, and the Claude Test writer on Sonnet 5.6 at high.
+- Subagents without a named role copy the Coder. In Claude Standard they now run Sonnet 5.6 at high, and in ChatGPT Top-tier GPT-6.3 Astra at medium.
+- Parallel limits, role files and role instructions did not change.
+
+The reasons are in [presets](docs/reference/presets.md). The evidence, the confidence of each change and the open questions are in the [model review of 2026-12-21](docs/research/2026-12-21-model-review.md). APK ran no model-quality test. For test writing, docs and routine tasks, no published result compares the current models, so those choices are a judgment.
+
+### Model catalog
+
+The catalog date is 2026-12-21. Its sources are the official documents that each entry in `models/catalog.json` links.
+
+- Added: GPT-6.3 Astra, GPT-6.2 Sol, GPT-6.2 Astra, Fable 5.2, Opus 5.6 and Sonnet 5.6.
+- Grok 4.6 and 4.5 now accept the efforts low, medium, high and xhigh.
+- Retired: Grok Build 0.1 and Sonnet 4.5. They stay in the catalog so that older setups can be read.
+- Scheduled: GPT-5.6 Sol and Terra leave Codex on 2026-12-23. Opus 4.5 retires on 2027-01-22. K3 and K3 256K are marked as retiring without a date.
+
+### Native client requirements
+
+- Claude: Opus 5.6 and Sonnet 5.6 need Claude Code 2.1.354 or later. If the detected version is earlier, setup stops for Claude with `claude-client-update-required` and changes nothing. On Enterprise, the organization must allow Opus 5.6. Zero data retention can also restrict it.
+- ChatGPT: the bundled catalog of Codex CLI 0.179.0 lists the new models. OpenAI rolls out GPT-6.3 Astra in stages to paid plans.
+- Kimi: K3.1 Pro needs the Plus (Moderato) plan or higher, a provisioned `kimi-code/k3.1-pro` alias and thinking mode. If thinking is off, setup stops for Kimi with `kimi-thinking-disabled` and changes nothing.
+- Checked clients: Codex CLI 0.179.0, Claude Code 2.1.354, Kimi Code 2.9.0, Antigravity CLI 1.6.1 and Grok Build 1.0.104.
+
+### Migration and rollback
+
+Assistant IDs, preset ids and receipt formats are unchanged. Setup with 0.7.0 and `--release`, `--preset`, `--config` or explicit arguments replaces a 0.6.0 installation in place. Setup with 0.6.0 moves it back in place, but it also brings back the retired models.
+
+A saved preferences file with `grok-build-0.1`, `k3` or `k3-256k` stays valid. APK does not replace these IDs for you. Change them in the file, or use a preset.
+
 ## 0.6.0 — 2026-11-09
 
 ### Why this release

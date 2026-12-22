@@ -9,10 +9,10 @@ APK needs Node.js 22.13 or later in the 22 line, or Node.js 24 or later.
 Run a pinned release with `npx`:
 
 ```sh
-npx --yes --ignore-scripts --package agent-policy-kit@0.6.0 agent-policy <command> [options]
+npx --yes --ignore-scripts --package agent-policy-kit@0.7.0 agent-policy <command> [options]
 ```
 
-- `--package agent-policy-kit@0.6.0` selects the configuration release. The package version is the release version.
+- `--package agent-policy-kit@0.7.0` selects the configuration release. The package version is the release version.
 - `--ignore-scripts` prevents npm install scripts.
 - `--yes` lets npx download the package without a prompt.
 
@@ -94,9 +94,9 @@ The configurator generates this mode. You can also write it yourself.
 agent-policy setup \
   --roles 'reviewer,explorer' \
   --max-concurrent 3 \
-  --chatgpt 'reviewer=gpt-6.1-sol:high,explorer=gpt-6-luna:high' \
-  --avoid-chatgpt 'gpt-6-astra' \
-  --claude 'reviewer=claude-sonnet-5-5:high,explorer=claude-haiku-5-5:native' \
+  --chatgpt 'reviewer=gpt-6.2-sol:high,explorer=gpt-6-luna:high' \
+  --avoid-chatgpt 'gpt-6.3-astra' \
+  --claude 'reviewer=claude-sonnet-5-6:high,explorer=claude-haiku-5-5:native' \
   --claude-max-concurrent 2 \
   --gemini 'reviewer=pro,explorer=flash' \
   --grok 'reviewer=grok-4.7:xhigh,explorer=grok-4.7'
@@ -372,6 +372,7 @@ These codes appear in the result of one assistant. `setup` and `uninstall` then 
 | `SETUP_FAILED` | Another `setup` failure. `uninstall` reports another failure as `OPERATION_FAILED`. |
 | `native-home-override-unsupported` | The assistant uses a native folder that is not standard. `doctor` reports it as `NATIVE_HOME_OVERRIDE_UNSUPPORTED`. |
 | `client-not-selected` | `--client` names an assistant that the preferences do not include. |
+| `claude-client-update-required` | The installed Claude Code is too old for a selected model. Update it, then run setup again. |
 | `claude-force-model-conflict` | Claude Code forces one subagent model. |
 | `kimi-provisioned-models-required` and other `kimi-*` codes | Kimi needs model aliases or effort support that are not configured. |
 

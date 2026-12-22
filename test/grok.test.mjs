@@ -132,7 +132,7 @@ test('a selected role subset writes only those roles and models and can be repla
 
 test('a policy that avoids a selected model or pins a level the catalog does not list is refused',async t=>{
  const f=await fixture(t,{grok:{avoidModels:['grok-4.7']}});await assert.rejects(planInstall(f),{code:'INVALID_POLICY'});
- for(const code of [{model:'grok-4.7',effort:'max'},{model:'grok-4.6',effort:'high'},{model:'grok-build-0.1',effort:'low'},{model:'grok-custom',effort:'none'}]){
+ for(const code of [{model:'grok-4.7',effort:'max'},{model:'grok-4.6',effort:'max'},{model:'grok-build-0.1',effort:'low'},{model:'grok-custom',effort:'none'}]){
   const g=await fixture(t,{grok:{code}});await assert.rejects(planInstall(g),{code:'INVALID_POLICY'},JSON.stringify(code));await assert.rejects(fs.stat(g.stateDir),{code:'ENOENT'});
  }
 });
