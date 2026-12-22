@@ -112,8 +112,8 @@ test('Top-tier offers stronger choices for demanding implementation and review o
  for(const role of ['worker','reviewer'])assert.equal(rolePreference(quality.clients.claude,role).model,'claude-opus-5-6');
  assert.notEqual(rolePreference(quality.clients.chatgpt,'routine').model,top.chatgpt.model);
  assert.notDeepEqual(rolePreference(quality.clients.claude,'routine'),top.claude);
- // Discovery and docs keep the Top-tier model at medium; verification roles keep high.
- for(const client of ['chatgpt','claude'])for(const role of ['explorer','writer'])assert.equal(rolePreference(quality.clients[client],role).effort,'medium',`${client} ${role}`);
+ // Discovery and docs stay below the high effort of the verification roles.
+ for(const [client,role,effort] of [['chatgpt','explorer','medium'],['chatgpt','writer','medium'],['claude','explorer','low'],['claude','writer','medium']])assert.equal(rolePreference(quality.clients[client],role).effort,effort,`${client} ${role}`);
 });
 
 test('Grok presets use Grok 4.7 for every role and lower the effort for light work',()=>{
@@ -160,17 +160,17 @@ test('docs preset tables match the preset data in every cell',()=>{
  }
 });
 
-test('Top-tier Claude keeps Opus 5.6 for writing and reviewing code and uses Sonnet 5.6 for the other roles',()=>{
+test('Top-tier Claude keeps Opus 5.6 for writing, reviewing and exploring code and uses Sonnet 5.6 for the other roles',()=>{
  const claude=presetPreferences('quality').clients.claude,opus=effort=>({model:'claude-opus-5-6',effort}),sonnet=effort=>({model:'claude-sonnet-5-6',effort});
- const expected={worker:opus('high'),reviewer:opus('high'),explorer:sonnet('medium'),tester:sonnet('high'),writer:sonnet('medium'),routine:sonnet('low')};
+ const expected={worker:opus('high'),reviewer:opus('high'),explorer:opus('low'),tester:sonnet('high'),writer:sonnet('medium'),routine:sonnet('low')};
  for(const [role,choice]of Object.entries(expected))assert.deepEqual(rolePreference(claude,role),choice,role);
 });
 
-test('Standard Claude Coder runs Sonnet 5.6 at medium while review and tests keep high',()=>{
+test('Standard Claude runs Sonnet 5.6 at high for code, review and tests',()=>{
  const claude=presetPreferences('balanced').clients.claude,sonnet=effort=>({model:'claude-sonnet-5-6',effort}),haiku=effort=>({model:'claude-haiku-5-5',effort});
- const expected={worker:sonnet('medium'),reviewer:sonnet('high'),explorer:haiku('medium'),tester:sonnet('high'),writer:sonnet('medium'),routine:haiku('low')};
+ const expected={worker:sonnet('high'),reviewer:sonnet('high'),explorer:haiku('medium'),tester:sonnet('high'),writer:sonnet('medium'),routine:haiku('low')};
  for(const [role,choice]of Object.entries(expected))assert.deepEqual(rolePreference(claude,role),choice,role);
- assert.deepEqual(claude.code,sonnet('medium'));assert.deepEqual(claude.light,haiku('low'));
+ assert.deepEqual(claude.code,sonnet('high'));assert.deepEqual(claude.light,haiku('low'));
 });
 
 test('preset files carry no role choice that equals its code or light fallback',()=>{

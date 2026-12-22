@@ -29,8 +29,7 @@ An installed configuration does not change until you run setup again.
 | Light | Grok | Code explorer, Docs writer, Task runner | Grok Build 0.1 | Grok 4.7 · low |
 | Standard | ChatGPT | Coder | GPT-6.1 Sol · medium | GPT-6.2 Sol · medium |
 | Standard | ChatGPT | Reviewer, Test writer | GPT-6.1 Sol · high | GPT-6.2 Sol · high |
-| Standard | Claude | Coder | Sonnet 5.5 · high | Sonnet 5.6 · medium |
-| Standard | Claude | Reviewer, Test writer | Sonnet 5.5 · high | Sonnet 5.6 · high |
+| Standard | Claude | Coder, Reviewer, Test writer | Sonnet 5.5 · high | Sonnet 5.6 · high |
 | Standard | Claude | Docs writer | Sonnet 5.5 · medium | Sonnet 5.6 · medium |
 | Standard | Kimi | Coder, Reviewer, Test writer, Docs writer | K3 256K · high | K3.1 Pro · high |
 | Standard | Grok | Code explorer, Task runner | Grok Build 0.1 | Grok 4.7 · low |
@@ -39,7 +38,8 @@ An installed configuration does not change until you run setup again.
 | Top-tier | ChatGPT | Code explorer, Docs writer, Task runner | GPT-6.1 Sol · medium | GPT-6.2 Sol · medium |
 | Top-tier | Claude | Coder, Reviewer | Opus 5.5 · high | Opus 5.6 · high |
 | Top-tier | Claude | Test writer | Opus 5.5 · high | Sonnet 5.6 · high |
-| Top-tier | Claude | Code explorer, Docs writer | Opus 5.5 · medium | Sonnet 5.6 · medium |
+| Top-tier | Claude | Code explorer | Opus 5.5 · medium | Opus 5.6 · low |
+| Top-tier | Claude | Docs writer | Opus 5.5 · medium | Sonnet 5.6 · medium |
 | Top-tier | Claude | Task runner | Sonnet 5.5 · medium | Sonnet 5.6 · low |
 | Top-tier | Kimi | Every role except the Task runner | K3 · high | K3.1 Pro · high |
 | Top-tier | Grok | Task runner | Grok Build 0.1 | Grok 4.7 · low |
@@ -47,12 +47,12 @@ An installed configuration does not change until you run setup again.
 | Top models switch | Claude | Coder, Reviewer | Opus 5.5 · xhigh | Opus 5.6 · xhigh |
 | Top models switch | Kimi | Every role on the K3.1 Pro alias | K3.1 Pro · high | K3.1 Pro · max |
 
-- Top-tier for Claude now mixes two models: Opus 5.6 writes and reviews code, and Sonnet 5.6 does the other work.
+- Top-tier for Claude now mixes two models: Opus 5.6 writes, reviews and explores code, and Sonnet 5.6 writes tests and docs and runs routine tasks.
 - With the switch on, the ChatGPT Reviewer now stays on GPT-6.2 Sol at high, and the Claude Test writer on Sonnet 5.6 at high.
-- Subagents without a named role copy the Coder. In Claude Standard they now run Sonnet 5.6 at medium, and in ChatGPT Top-tier GPT-6.3 Astra at medium.
+- Subagents without a named role copy the Coder. In Claude Standard they now run Sonnet 5.6 at high, and in ChatGPT Top-tier GPT-6.3 Astra at medium.
 - Parallel limits, role files and role instructions did not change.
 
-The reasons are in [presets](docs/reference/presets.md). The evidence, the confidence of each change and the open questions are in the [model review of 2026-12-21](docs/research/2026-12-21-model-review.md). APK ran no model-quality test. The Grok levels medium and low are a judgment without a measurement.
+The reasons are in [presets](docs/reference/presets.md). The evidence, the confidence of each change and the open questions are in the [model review of 2026-12-21](docs/research/2026-12-21-model-review.md). APK ran no model-quality test. For test writing, docs and routine tasks, no published result compares the current models, so those choices are a judgment.
 
 ### Model catalog
 

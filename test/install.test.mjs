@@ -542,12 +542,12 @@ test('Claude unnamed subagents get the Coder effort capped at high and uninstall
  ops[2].after='max';await fs.writeFile(receipt,JSON.stringify(record));await assert.rejects(uninstall({...own,apply:true}),{code:'INVALID_RECEIPT'});
  ops[2].after='high';await fs.writeFile(receipt,JSON.stringify(record));await uninstall({...own,apply:true});assert.deepEqual(JSON.parse(await fs.readFile(target(own))),original);
 });
-test('the shipped Standard preset gives unnamed Claude subagents Sonnet 5.6 at medium',async t=>{
+test('the shipped Standard preset gives unnamed Claude subagents Sonnet 5.6 at high',async t=>{
  const f=await fixture(t,'claude');await fs.copyFile(new URL('../policies/balanced.json',import.meta.url),f.policyPath);
  await applyInstall(await planInstall(f));
  const env=JSON.parse(await fs.readFile(path.join(f.home,'.claude/settings.json'))).env;
- assert.equal(env.CLAUDE_CODE_SUBAGENT_MODEL,'claude-sonnet-5-6');assert.equal(env.CLAUDE_CODE_SUBAGENT_EFFORT,'medium');
- const worker=await fs.readFile(path.join(f.home,'.claude/agents/apk-worker.md'),'utf8');assert.match(worker,/^model: "claude-sonnet-5-6"$/m);assert.match(worker,/^effort: medium$/m);
+ assert.equal(env.CLAUDE_CODE_SUBAGENT_MODEL,'claude-sonnet-5-6');assert.equal(env.CLAUDE_CODE_SUBAGENT_EFFORT,'high');
+ const worker=await fs.readFile(path.join(f.home,'.claude/agents/apk-worker.md'),'utf8');assert.match(worker,/^model: "claude-sonnet-5-6"$/m);assert.match(worker,/^effort: high$/m);
 });
 
 // Issue #34: ChatGPT writes into an existing [agents] table, so it restored bytes before the fix; without that table it adds one like Grok.
